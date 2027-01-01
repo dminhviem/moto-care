@@ -33,7 +33,19 @@ jobs:
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i '/<application/i \    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />' "$MANIFEST"
-          cat "$MANIFEST"
+
+      - name: Generate Pro App Icons
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y librsvg2-bin
+          RES="android/app/src/main/res"
+          for pair in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+            d="${pair%%:*}"
+            s="${pair##*:}"
+            rsvg-convert -w "$s" -h "$s" icon.svg -o "$RES/mipmap-$d/ic_launcher.png"
+            rsvg-convert -w "$s" -h "$s" icon.svg -o "$RES/mipmap-$d/ic_launcher_round.png"
+            rsvg-convert -w "$s" -h "$s" icon.svg -o "$RES/mipmap-$d/ic_launcher_foreground.png"
+          done
+          rm -rf "$RES/mipmap-anydpi-v26"
 
       - name: Build Debug APK
         run: |
