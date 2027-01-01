@@ -1055,5 +1055,106 @@
     };
   </script>
 
+
+  <script>
+    (function() {
+      // Nhận diện nhóm hệ thống truyền động & làm mát từ tên xe đang chọn
+      function detectBikeProfile(bike) {
+        const n = ((bike && bike.name) || '').toLowerCase();
+        const type = ((bike && bike.type) || '').toLowerCase();
+
+        // Xe số & Côn tay
+        const isGeared = type.includes('số') || type.includes('côn') ||
+          /(wave|sirius|future|jupiter|exciter|winner|raider|satria|sonic|blade|dream|axelo|pg-1|cub|elegance|galaxy)/.test(n);
+        if (isGeared) {
+          const hasCoolant = /(exciter|winner|raider|satria|sonic)/.test(n);
+          return {
+            code: hasCoolant ? 'geared_liquid' : 'geared_air',
+            label: hasCoolant ? 'Xe số / Côn tay (làm mát dung dịch)' : 'Xe số (làm mát gió)',
+            isScooter: false,
+            hasCoolant: hasCoolant
+          };
+        }
+
+        // Xe tay ga làm mát bằng gió (không có két nước)
+        const isAirScooter = /(vision|janus|grande|latte|freego|scoopy|icon|beat|genio|attila|elizabeth)/.test(n);
+        if (isAirScooter) {
+          return {
+            code: 'scooter_air',
+            label: 'Xe tay ga (làm mát gió - không két nước)',
+            isScooter: true,
+            hasCoolant: false
+          };
+        }
+
+        // Mặc định: Xe tay ga làm mát dung dịch (AB, SH, Vario, PCX, NVX, Lead...)
+        return {
+          code: 'scooter_liquid',
+          label: 'Xe tay ga (làm mát dung dịch)',
+          isScooter: true,
+          hasCoolant: true
+        };
+      }
+
+      // Kiểm tra 1 bệnh có phù hợp với dòng xe hiện tại không
+      function isDiseaseValidForBike(d, profile) {
+        const t = (d.title || '').toLowerCase();
+        if (!profile.isScooter && (t.includes('rung đầu') || t.includes('hú') || t.includes('láp'))) return false;
+        if (profile.isScooter && t.includes('sên')) return false;
+        if (!profile.hasCoolant && (t.includes('nước làm mát') || t.includes('báo nhiệt') || t.includes('quá nóng'))) return false;
+        return true;
+      }
+
+      // Ghi đè runDiagnosis để tự động lọc bệnh theo dòng xe đang chọn
+      window.runDiagnosis = function() {
+        const inp = document.getElementById('diagInput');
+        const box = document.getElementById('diagResult');
+        if (!box) return;
+        const q = ((inp && inp.value) || '').toLowerCase().trim();
+        if (!q) {
+          box.innerHTML = '<div class="text-center py-6 text-xs text-zinc-500">Bạn hãy gõ triệu chứng hoặc bấm chọn nhanh ở trên nhé!</div>';
+          return;
+        }
+
+        const bike = (typeof getActiveVehicle === 'function') ? getActiveVehicle() : { name: 'Honda Air Blade 125 (2018)' };
+        const profile = detectBikeProfile(bike);
+
+        const scored = (window.DIAG_DB || [])
+          .filter(d => isDiseaseValidForBike(d, profile))
+          .map(d => ({
+            d,
+            score: d.keys.reduce((s, k) => s + (q.includes(k) ? k.length : 0), 0)
+          }))
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.d);
+
+        const headerInfo = '<div class="rounded-xl bg-sky-950/35 border border-sky-500/35 px-3 py-2 text-[11px] text-sky-300">'
+          + '🏍️ Đang chẩn đoán theo xe: <b class="text-white">' + bike.name + '</b> • ' + profile.label
+          + '</div>';
+
+        if (!scored.length) {
+          box.innerHTML = headerInfo
+            + '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-xs text-zinc-300 space-y-2">'
+            + '<div class="font-bold text-amber-400">Chưa khớp bệnh phổ biến cho dòng xe này</div>'
+            + '<p>Bạn thử gõ ngắn hơn như: <b>' + (profile.isScooter ? 'rung đầu, hụt ga, khó đề, hú láp, thắng kêu, nóng tự tắt máy, xì hơi' : 'sên kêu, hụt ga, khó đề, thắng kêu, nóng tự tắt máy, xì hơi') + '</b>.</p>'
+            + '<button onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent((\'' + bike.name + '\') + \' \' + ' + JSON.stringify(q) + '), \'_blank\')" class="w-full py-2 rounded-xl bg-sky-600 text-white font-bold">🔍 Tìm đúng bệnh xe này trên Google</button>'
+            + '</div>';
+          return;
+        }
+
+        box.innerHTML = headerInfo + scored.map(m => {
+          const badge = m.levelColor === 'red' ? 'bg-red-500/20 text-red-400 border-red-500/40' : m.levelColor === 'amber' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+          return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-2.5 text-xs leading-relaxed">'
+            + '<div class="flex items-start justify-between gap-2"><h3 class="font-extrabold text-sm text-white">' + m.title + '</h3><span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border shrink-0 ' + badge + '">' + m.level + '</span></div>'
+            + '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><b class="text-red-400">🔍 Nguyên nhân:</b> <span class="text-zinc-300">' + m.cause + '</span></div>'
+            + '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><b class="text-emerald-400">🛠 Tự kiểm tra / xử lý:</b> <span class="text-zinc-300">' + m.diy + '</span></div>'
+            + '<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/35 p-2.5"><b class="text-amber-300">💬 Nói với thợ & Giá chuẩn:</b> <span class="text-zinc-200">' + m.shop + '</span></div>'
+            + '</div>';
+        }).join('');
+      };
+    })();
+  </script>
+
 </body>
 </html>
