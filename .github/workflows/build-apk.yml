@@ -29,6 +29,12 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Add GPS Permissions to AndroidManifest.xml
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i '/<application/i \    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />' "$MANIFEST"
+          cat "$MANIFEST"
+
       - name: Build Debug APK
         run: |
           cd android
