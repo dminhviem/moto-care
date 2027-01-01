@@ -33,15 +33,20 @@
           <p id="bikeSubtitle" class="text-xs text-zinc-400 truncate">Đen Đỏ • Tay ga eSP 125cc</p>
         </div>
       </div>
-      <button onclick="openGarageModal()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-red-400 shrink-0 flex items-center gap-1">
-        <span>Đổi / Thêm xe</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="requestNotifyPermission()" id="notifyBtn" title="Bật nhắc nhở" class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400">
+          🔔
+        </button>
+        <button onclick="openGarageModal()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-red-400 flex items-center gap-1">
+          <span>Đổi xe</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- ODO CARD -->
-  <section class="p-4">
+  <section class="p-4 pb-2">
     <div class="rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-red-950/40 border border-red-500/30 p-4 shadow-lg">
       <div class="flex items-center justify-between mb-2">
         <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Số ODO hiện tại</span>
@@ -78,10 +83,13 @@
         </div>
       </div>
     </div>
+
+    <!-- BANNER CẢNH BÁO SỚM -->
+    <div id="alertBanner" class="hidden mt-3 rounded-2xl border p-3.5 text-xs space-y-1.5"></div>
   </section>
 
   <!-- TABS -->
-  <nav class="px-4 flex gap-2 border-b border-zinc-800/80 pb-3">
+  <nav class="px-4 flex gap-2 border-b border-zinc-800/80 py-3">
     <button onclick="switchTab('maintenance')" id="tab-maintenance" class="flex-1 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition">
       Hạng mục bảo dưỡng
     </button>
@@ -92,7 +100,6 @@
 
   <!-- TAB 1: MAINTENANCE LIST -->
   <main id="view-maintenance" class="p-4 space-y-3">
-    <!-- Filter Pills -->
     <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
       <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-800 text-white shrink-0">Tất cả</button>
       <button onclick="setFilter('urgent')" id="filter-urgent" class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800 shrink-0">Cần chú ý</button>
@@ -131,7 +138,7 @@
   <div id="serviceModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-sm p-5">
       <h3 id="serviceModalTitle" class="text-base font-bold text-white mb-1">Xác nhận đã bảo dưỡng</h3>
-      <p id="serviceModalDesc" class="text-xs text-zinc-400 mb-4">Ghi nhận mốc ODO vừa thực hiện thay thế / bảo dưỡng:</p>
+      <p class="text-xs text-zinc-400 mb-4">Ghi nhận mốc ODO vừa thực hiện thay thế / bảo dưỡng:</p>
       <label class="block text-xs text-zinc-400 mb-1">Số ODO lúc làm (km):</label>
       <input id="serviceOdoInput" type="number" inputmode="numeric" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-lg font-bold focus:outline-none focus:border-red-500 mb-3" />
       <label class="block text-xs text-zinc-400 mb-1">Ghi chú loại nhớt / phụ tùng (tùy chọn):</label>
@@ -151,10 +158,8 @@
         <button onclick="closeGarageModal()" class="text-zinc-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
       </div>
 
-      <!-- Danh sách xe đã lưu -->
       <div id="savedVehiclesList" class="space-y-2 mb-5"></div>
 
-      <!-- Form thêm xe mới -->
       <div class="border-t border-zinc-800 pt-4">
         <h4 class="text-xs font-bold uppercase tracking-wider text-red-400 mb-3">+ Thêm xe mới từ thư viện hãng</h4>
         <div class="space-y-3">
@@ -191,7 +196,7 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs text-zinc-400 mb-1">Màu sắc / Tên gọi riêng:</label>
+              <label class="block text-xs text-zinc-400 mb-1">Màu sắc / Tên gọi:</label>
               <input id="newBikeColor" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs" placeholder="VD: Trắng Đen / Xe vợ" />
             </div>
             <div>
@@ -208,7 +213,6 @@
   </div>
 
   <script>
-    // CƠ SỞ DỮ LIỆU KỸ THUẬT CHUẨN TỪNG DÒNG XE
     const VEHICLE_TEMPLATES = {
       honda_ab_125: {
         brand: "Honda", badge: "AB", name: "Honda Air Blade 125 (2018)", type: "scooter",
@@ -219,6 +223,7 @@
           ["Nước làm mát", "Dung dịch làm mát Honda chính hãng (tổng ~0.5L)"],
           ["Bugi chuẩn", "NGK CPR7EA-9 / DENSO U22EPR9"],
           ["Lọc gió", "Lọc giấy tẩm dầu (Không xịt hơi, dơ là thay)"],
+          ["Bình ắc-quy", "12V - 5Ah / 6Ah (YTX7L-BS / GTZ6V)"],
           ["Áp suất lốp chuẩn", "Trước: 2.0 kg/cm² (29 psi) • Sau: 2.25 - 2.5 kg/cm²"],
           ["Kích thước lốp", "Trước: 80/90-14 • Sau: 90/90-14 (Không săm)"]
         ],
@@ -325,7 +330,7 @@
           ["Bugi chuẩn", "NGK CPR8EA-9"],
           ["Áp suất lốp chuẩn", "Trước: 2.0 kg/cm² • Sau: 2.25 kg/cm²"]
         ],
-        tip: "NVX 155 dùng 0.9L nhớt máy và 150ml nhớt láp — nếu đổ thiếu theo chuẩn 0.8L của Honda sẽ gây nóng máy. Lốp sau bản to 140/70-14 bám đường tốt nhưng cần bơm đủ áp suất."
+        tip: "NVX 155 dùng 0.9L nhớt máy và 150ml nhớt láp — nếu đổ thiếu theo chuẩn 0.8L của Honda sẽ gây nóng máy."
       },
       yamaha_grande_janus: {
         brand: "Yamaha", badge: "YM", name: "Yamaha Grande Hybrid / Janus", type: "scooter",
@@ -336,7 +341,7 @@
           ["Làm mát", "Làm mát bằng không khí"],
           ["Áp suất lốp chuẩn", "Trước: 1.75 kg/cm² • Sau: 2.0 - 2.25 kg/cm²"]
         ],
-        tip: "Động cơ BlueCore rất êm và tiết kiệm xăng, nhưng hộp số chỉ chứa 100ml nhớt láp. Khi thay nhớt láp cần nhắc thợ đong đúng 100ml để tránh trào phớt."
+        tip: "Động cơ BlueCore rất êm và tiết kiệm xăng, nhưng hộp số chỉ chứa 100ml nhớt láp."
       },
       yamaha_sirius_jupiter: {
         brand: "Yamaha", badge: "YM", name: "Yamaha Sirius / Jupiter", type: "manual",
@@ -347,7 +352,7 @@
           ["Bugi chuẩn", "NGK CR6HSA (Sirius xăng cơ) / CPR6EA-9 (Fi)"],
           ["Áp suất lốp chuẩn", "Trước: 2.0 kg/cm² • Sau: 2.25 kg/cm²"]
         ],
-        tip: "Khác với xe số Honda, Sirius/Jupiter có lọc nhớt giấy rời — anh nên thay lọc này sau mỗi 3 lần thay nhớt máy để bơm nhớt lên đầu bò luôn căng."
+        tip: "Sirius/Jupiter có lọc nhớt giấy rời — nên thay lọc này sau mỗi 3 lần thay nhớt máy."
       },
       vespa_iget: {
         brand: "Piaggio", badge: "VS", name: "Vespa Sprint / Primavera iGet", type: "scooter",
@@ -358,7 +363,7 @@
           ["Dung tích nhớt láp", "250 - 270 ml (75W-90 / 80W-90)"],
           ["Áp suất lốp chuẩn", "Trước: 1.8 kg/cm² • Sau: 2.1 - 2.3 kg/cm²"]
         ],
-        tip: "Xe Piaggio/Vespa dùng lọc nhớt riêng và lượng nhớt máy lớn (1.2-1.3L), dung tích nhớt láp tới ~260ml. Phải dùng nhớt tổng hợp 5W-40 chuẩn API SN/JASO MA2 hoặc MB cao cấp."
+        tip: "Xe Piaggio/Vespa dùng lọc nhớt riêng và lượng nhớt máy lớn (1.2-1.3L)."
       },
       suzuki_raider: {
         brand: "Suzuki", badge: "SZ", name: "Suzuki Raider R150 / Satria F150", type: "manual",
@@ -369,17 +374,17 @@
           ["Bugi chuẩn", "NGK CR8E / CR9E"],
           ["Áp suất lốp chuẩn", "Trước: 1.75 - 2.0 kg/cm² • Sau: 2.0 - 2.25 kg/cm²"]
         ],
-        tip: "Raider/Satria vòng tua máy rất cao nên chứa tới 1.3L nhớt. Tuyệt đối không đổ thiếu nhớt và luôn thay lọc nhớt đúng chu kỳ."
+        tip: "Raider/Satria vòng tua máy rất cao nên chứa tới 1.3L nhớt."
       },
       suzuki_burgman: {
         brand: "Suzuki", badge: "SZ", name: "Suzuki Burgman Street / Impulse", type: "scooter",
         typeLabel: "Tay ga SEP 125cc",
         specs: [
-          ["Dung tích nhớt máy", "0.65 - 0.8 Lít (tùy đời, xem thước thăm) - JASO MB"],
+          ["Dung tích nhớt máy", "0.65 - 0.8 Lít - JASO MB"],
           ["Dung tích nhớt láp", "90 - 100 ml"],
           ["Áp suất lốp chuẩn", "Trước: 1.75 kg/cm² • Sau: 2.0 kg/cm²"]
         ],
-        tip: "Động cơ SEP của Suzuki nổi tiếng bền bỉ, chú ý vệ sinh lọc gió định kỳ vì đường hút gió đặt thấp."
+        tip: "Động cơ SEP của Suzuki nổi tiếng bền bỉ, chú ý vệ sinh lọc gió định kỳ."
       },
       sym_attila: {
         brand: "SYM", badge: "SYM", name: "SYM Attila / Passing / Galaxy", type: "scooter",
@@ -389,64 +394,70 @@
           ["Dung tích nhớt láp", "110 - 120 ml"],
           ["Áp suất lốp chuẩn", "Trước: 2.0 kg/cm² • Sau: 2.25 kg/cm²"]
         ],
-        tip: "Xe SYM cần thay nhớt đúng hạn mỗi 2.000 km và vệ sinh bộ nồi định kỳ để xe không bị hao xăng."
+        tip: "Xe SYM cần thay nhớt đúng hạn mỗi 2.000 km và vệ sinh bộ nồi định kỳ."
       }
     };
 
-    // DANH MỤC BẢO DƯỠNG THEO LOẠI XE (TAY GA VS XE SỐ/CÔN TAY)
     function getMaintenanceItemsForType(type) {
       const common = [
+        { id: "wash", name: "Rửa xe & Dưỡng nhám/nhựa", interval: 500, desc: "Giữ xe sạch sẽ, chống gỉ sét ốc vít & kẹt phanh", lastOdo: 32200, note: "" },
         { id: "oil", name: "Nhớt máy động cơ", interval: 2000, desc: "Bôi trơn và làm mát động cơ", lastOdo: 31000, note: "Nhớt tổng hợp 10W-40" },
         { id: "air_filter", name: "Lọc gió động cơ", interval: 10000, desc: "Lọc bụi vào buồng đốt, tiết kiệm xăng", lastOdo: 25000, note: "" },
         { id: "spark_plug", name: "Bugi đánh lửa", interval: 10000, desc: "Đánh lửa khỏe, dễ nổ máy buổi sáng", lastOdo: 25000, note: "" },
         { id: "brake_pads", name: "Bố thắng trước & sau", interval: 12000, desc: "Kiểm tra độ dày má phanh / guốc phanh", lastOdo: 24000, note: "" },
         { id: "coolant", name: "Nước làm mát / Kiểm tra tản nhiệt", interval: 15000, desc: "Chống quá nhiệt động cơ khi kẹt xe", lastOdo: 20000, note: "" },
-        { id: "tires", name: "Lốp xe (Vỏ trước & sau)", interval: 22000, desc: "Kiểm tra độ mòn gai lốp và nứt chân chim", lastOdo: 15000, note: "" },
-        { id: "injector", name: "Vệ sinh kim phun & họng ga", interval: 12000, desc: "Giữ gaanti êm, không hụt ga đầu", lastOdo: 22000, note: "" }
+        { id: "injector", name: "Vệ sinh kim phun & họng ga", interval: 12000, desc: "Giữ gaanti êm, không hụt ga đầu", lastOdo: 22000, note: "" },
+        { id: "battery", name: "Bình ắc-quy (Battery)", interval: 20000, desc: "Kiểm tra điện áp (yếu đề là nên thay sớm ~2 năm)", lastOdo: 15000, note: "" },
+        { id: "tires", name: "Lốp xe (Vỏ trước & sau)", interval: 22000, desc: "Kiểm tra độ mòn gai lốp và nứt chân chim", lastOdo: 15000, note: "" }
       ];
 
       if (type === "scooter") {
         return [
           common[0],
+          common[1],
           { id: "gear_oil", name: "Nhớt láp (Nhớt hộp số)", interval: 6000, desc: "Chống hú láp (3 lần nhớt máy = 1 lần láp)", lastOdo: 28000, note: "" },
           { id: "cvt_clean", name: "Vệ sinh bộ nồi (CVT)", interval: 7000, desc: "Trị bệnh rung đầu, giật cục khi lên ga", lastOdo: 27000, note: "" },
-          common[1],
-          common[2],
+          common[2], common[3],
           { id: "belt", name: "Dây curoa & Bi nồi", interval: 20000, desc: "Tránh đứt dây curoa giữa đường", lastOdo: 16000, note: "" },
-          common[3],
-          common[4],
-          common[6],
-          common[5]
+          common[4], common[5], common[6], common[7], common[8]
         ];
       } else {
         return [
           common[0],
+          common[1],
           { id: "chain_lube", name: "Vệ sinh & Xịt dưỡng sên (Xích)", interval: 700, desc: "Giữ sên êm, chống rỉ sét và mòn nhông", lastOdo: 32000, note: "" },
           { id: "oil_filter", name: "Lọc nhớt động cơ", interval: 6000, desc: "Lọc mạt sắt (3 lần thay nhớt = 1 lần lọc)", lastOdo: 28000, note: "" },
-          common[1],
-          common[2],
+          common[2], common[3],
           { id: "sprocket", name: "Bộ Nhông Sên Dĩa (NSD)", interval: 18000, desc: "Thay cả bộ khi sên chùng hết nấc tăng", lastOdo: 18000, note: "" },
-          common[3],
-          common[4],
-          common[6],
-          common[5]
+          common[4], common[5], common[6], common[7], common[8]
         ];
       }
     }
 
-    // STATE QUẢN LÝ DỮ LIỆU LOCALSTORAGE
-    const STORAGE_KEY = "motocare_garage_v2";
+    const STORAGE_KEY = "motocare_garage_v3";
     let state = loadState();
     let currentTab = "maintenance";
     let currentFilter = "all";
     let activeServiceItemId = null;
 
     function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("motocare_garage_v2");
       if (raw) {
-        try { return JSON.parse(raw); } catch (e) {}
+        try {
+          const parsed = JSON.parse(raw);
+          // Tự động bổ sung các hạng mục mới (Rửa xe, Bình ắc-quy) nếu nâng cấp từ v2
+          parsed.vehicles.forEach(v => {
+            const tpl = VEHICLE_TEMPLATES[v.templateKey] || VEHICLE_TEMPLATES.honda_ab_125;
+            const defaults = getMaintenanceItemsForType(tpl.type);
+            defaults.forEach(def => {
+              if (!v.items.some(i => i.id === def.id)) {
+                v.items.push({ ...def, lastOdo: Math.max(0, v.odo - Math.floor(def.interval * 0.5)) });
+              }
+            });
+          });
+          return parsed;
+        } catch (e) {}
       }
-      // Mặc định tạo sẵn chiếc Honda AB 2018 Đen Đỏ của anh
       const defaultTpl = VEHICLE_TEMPLATES.honda_ab_125;
       return {
         activeId: "bike_ab2018",
@@ -472,8 +483,33 @@
       return state.vehicles.find(v => v.id === state.activeId) || state.vehicles[0];
     }
 
-    // RENDER GIAO DIỆN CHÍNH
-    function renderAll() {
+    function requestNotifyPermission() {
+      if (!("Notification" in window)) {
+        alert("Thiết bị này sẽ hiển thị cảnh báo trực tiếp ngay trong app!");
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          document.getElementById("notifyBtn").className = "p-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400";
+          new Notification("MotoCare Pro", { body: "Đã bật nhắc nhở bảo dưỡng sớm cho xe của anh!" });
+        }
+      });
+    }
+
+    function pushAlertNotification(overdueList, soonList) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      if (overdueList.length > 0) {
+        new Notification(`⚠️ ${overdueList.length} hạng mục cần làm ngay!`, {
+          body: overdueList.map(i => i.name).slice(0, 3).join(", ")
+        });
+      } else if (soonList.length > 0) {
+        new Notification(`⏰ Sắp tới hạn bảo dưỡng (${soonList.length} mục)`, {
+          body: soonList.map(i => i.name).slice(0, 3).join(", ")
+        });
+      }
+    }
+
+    function renderAll(triggerNotify = false) {
       const bike = getActiveVehicle();
       const tpl = VEHICLE_TEMPLATES[bike.templateKey] || VEHICLE_TEMPLATES.honda_ab_125;
 
@@ -484,6 +520,8 @@
       document.getElementById("lastUpdatedText").textContent = `Cập nhật: ${bike.updatedAt || "Hôm nay"}`;
 
       let overdue = 0, soon = 0, good = 0;
+      const overdueItems = [];
+      const soonItems = [];
       const itemsHtml = [];
 
       bike.items.forEach(item => {
@@ -492,8 +530,8 @@
         const pct = Math.min(100, Math.round((usedKm / item.interval) * 100));
 
         let status = "good";
-        if (remainKm <= 0) { status = "overdue"; overdue++; }
-        else if (pct >= 80 || remainKm <= 400) { status = "soon"; soon++; }
+        if (remainKm <= 0) { status = "overdue"; overdue++; overdueItems.push({ ...item, remainKm }); }
+        else if (pct >= 80 || remainKm <= 400) { status = "soon"; soon++; soonItems.push({ ...item, remainKm }); }
         else { good++; }
 
         if (currentFilter === "urgent" && status === "good") return;
@@ -510,7 +548,7 @@
         } else if (status === "soon") {
           badgeClass = "bg-amber-500/20 text-amber-300 border-amber-500/40";
           barClass = "bg-amber-400";
-          statusText = `Sắp tới hạn (${remainKm.toLocaleString("vi-VN")} km)`;
+          statusText = `Còn ${remainKm.toLocaleString("vi-VN")} km nữa`;
         }
 
         itemsHtml.push(`
@@ -548,6 +586,26 @@
       document.getElementById("countSoon").textContent = soon;
       document.getElementById("countGood").textContent = good;
 
+      // Render Banner Cảnh báo sớm
+      const banner = document.getElementById("alertBanner");
+      if (overdueItems.length > 0 || soonItems.length > 0) {
+        banner.classList.remove("hidden");
+        const isRed = overdueItems.length > 0;
+        banner.className = `mt-3 rounded-2xl border p-3.5 text-xs space-y-1.5 ${isRed ? 'bg-red-950/35 border-red-500/40 text-red-200' : 'bg-amber-950/35 border-amber-500/40 text-amber-200'}`;
+        let html = `<div class="font-bold flex items-center gap-1.5">${isRed ? '🚨 Cần sắp xếp đi bảo dưỡng ngay:' : '⏰ Nhắc sớm để anh chuẩn bị thời gian:'}</div>`;
+        overdueItems.forEach(i => {
+          html += `<div>• <b>${i.name}</b> — quá hạn ${Math.abs(i.remainKm).toLocaleString("vi-VN")} km</div>`;
+        });
+        soonItems.forEach(i => {
+          html += `<div>• <b>${i.name}</b> — còn ${i.remainKm.toLocaleString("vi-VN")} km nữa tới hạn</div>`;
+        });
+        banner.innerHTML = html;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      if (triggerNotify) pushAlertNotification(overdueItems, soonItems);
+
       const healthBadge = document.getElementById("healthBadge");
       if (overdue > 0) {
         healthBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40";
@@ -564,7 +622,6 @@
         ? itemsHtml.join("")
         : `<div class="text-center py-8 text-xs text-zinc-500">Không có hạng mục nào trong bộ lọc này.</div>`;
 
-      // Render Specs Tab
       document.getElementById("specsContainer").innerHTML = tpl.specs.map(([k, v]) => `
         <div class="py-2.5 flex flex-col gap-0.5">
           <span class="text-xs text-zinc-400">${k}</span>
@@ -574,12 +631,10 @@
       document.getElementById("expertTipText").textContent = tpl.tip;
     }
 
-    // TABS & FILTERS
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById("view-maintenance").classList.toggle("hidden", tab !== "maintenance");
       document.getElementById("view-specs").classList.toggle("hidden", tab !== "specs");
-
       document.getElementById("tab-maintenance").className = tab === "maintenance"
         ? "flex-1 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition"
         : "flex-1 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800 transition";
@@ -598,7 +653,6 @@
       renderAll();
     }
 
-    // ODO MODAL
     function openOdoModal() {
       const bike = getActiveVehicle();
       document.getElementById("odoInput").value = bike.odo;
@@ -617,10 +671,9 @@
       bike.updatedAt = new Date().toLocaleDateString("vi-VN");
       saveState();
       closeOdoModal();
-      renderAll();
+      renderAll(true);
     }
 
-    // SERVICE MODAL
     function openServiceModal(itemId) {
       activeServiceItemId = itemId;
       const bike = getActiveVehicle();
@@ -651,7 +704,6 @@
       renderAll();
     }
 
-    // GARAGE MODAL (MULTI-BIKE)
     function openGarageModal() {
       renderGarageList();
       document.getElementById("garageModal").classList.remove("hidden");
@@ -707,12 +759,10 @@
       const tpl = VEHICLE_TEMPLATES[key];
       const color = document.getElementById("newBikeColor").value.trim() || "Tiêu chuẩn";
       const odo = parseInt(document.getElementById("newBikeOdo").value, 10) || 10000;
-
       const items = getMaintenanceItemsForType(tpl.type).map(item => ({
         ...item,
         lastOdo: Math.max(0, odo - Math.floor(item.interval * 0.4))
       }));
-
       const newBike = {
         id: "bike_" + Date.now(),
         templateKey: key,
@@ -722,7 +772,6 @@
         updatedAt: new Date().toLocaleDateString("vi-VN"),
         items: items
       };
-
       state.vehicles.push(newBike);
       state.activeId = newBike.id;
       saveState();
@@ -732,9 +781,7 @@
       renderAll();
     }
 
-    // KHỞI CHẠY
     renderAll();
   </script>
 </body>
 </html>
-
