@@ -192,31 +192,42 @@
         <h4 class="text-xs font-bold uppercase tracking-wider text-red-400 mb-3">+ Thêm xe mới từ thư viện hãng</h4>
         <div class="space-y-3">
           <select id="modelSelect" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs font-semibold">
-            <optgroup label="HONDA">
+            <optgroup label="HONDA (≤ 150cc)">
               <option value="honda_ab_125">Honda Air Blade 125 (2016 - 2019)</option>
-              <option value="honda_ab_150_160">Honda Air Blade 150 / 160 (2020 - 2025)</option>
-              <option value="honda_vision">Honda Vision (Tất cả các đời)</option>
-              <option value="honda_lead_shmode">Honda Lead 125 / SH Mode</option>
-              <option value="honda_sh_125_160">Honda SH 125i / 150i / 160i</option>
-              <option value="honda_vario">Honda Vario 125 / 160 / Click</option>
+              <option value="honda_ab_150">Honda Air Blade 150</option>
+              <option value="honda_vision">Honda Vision (110cc)</option>
+              <option value="honda_scoopy_beat">Honda Scoopy / Beat / Genio (110cc)</option>
+              <option value="honda_lead_shmode">Honda Lead 125 / SH Mode 125</option>
+              <option value="honda_sh_125_150">Honda SH 125i / 150i</option>
+              <option value="honda_pcx_adv">Honda PCX 125 / 150 / ADV 150</option>
+              <option value="honda_vario">Honda Vario 125 / 150 / Click</option>
               <option value="honda_winner">Honda Winner / Winner X 150 (Côn tay)</option>
-              <option value="honda_wave_future">Honda Wave Alpha / RSX / Future 125 (Xe số)</option>
+              <option value="honda_sonic_cbr">Honda Sonic 150R / CBR150R (Côn tay)</option>
+              <option value="honda_wave_future">Honda Wave Alpha / RSX / Future 125</option>
+              <option value="honda_cub_c125">Honda Super Cub C125 (Xe số)</option>
             </optgroup>
-            <optgroup label="YAMAHA">
-              <option value="yamaha_exciter">Yamaha Exciter 150 / 155 VVA (Côn tay)</option>
-              <option value="yamaha_nvx">Yamaha NVX 155 VVA</option>
-              <option value="yamaha_grande_janus">Yamaha Grande Hybrid / Janus</option>
-              <option value="yamaha_sirius_jupiter">Yamaha Sirius / Jupiter (Xe số)</option>
+            <optgroup label="YAMAHA (≤ 150cc)">
+              <option value="yamaha_exciter">Yamaha Exciter 135 / 150 (Côn tay)</option>
+              <option value="yamaha_r15_mt15">Yamaha R15 / MT-15 (Côn tay 155cc↓)</option>
+              <option value="yamaha_nvx">Yamaha NVX 125</option>
+              <option value="yamaha_grande_janus">Yamaha Grande Hybrid / Janus (125cc)</option>
+              <option value="yamaha_freego_latte">Yamaha Freego / Latte / Acruzo / Nozza</option>
+              <option value="yamaha_sirius_jupiter">Yamaha Sirius / Jupiter / Finn / Taurus</option>
+              <option value="yamaha_pg1">Yamaha PG-1 (115cc)</option>
             </optgroup>
-            <optgroup label="PIAGGIO / VESPA">
+            <optgroup label="PIAGGIO / VESPA (≤ 150cc)">
               <option value="vespa_iget">Vespa Sprint / Primavera / Liberty iGet</option>
+              <option value="piaggio_medley_zip">Piaggio Medley 125/150 / Zip 100</option>
             </optgroup>
-            <optgroup label="SUZUKI">
-              <option value="suzuki_raider">Suzuki Raider R150 / Satria F150 (Côn tay)</option>
-              <option value="suzuki_burgman">Suzuki Burgman Street / Impulse</option>
+            <optgroup label="SUZUKI (≤ 150cc)">
+              <option value="suzuki_raider">Suzuki Raider R150 / Satria F150</option>
+              <option value="suzuki_gsx">Suzuki GSX-R150 / GSX-S150</option>
+              <option value="suzuki_burgman">Suzuki Burgman Street / Impulse (125cc)</option>
+              <option value="suzuki_axelo_gd">Suzuki Axelo / Viva / GD110</option>
             </optgroup>
-            <optgroup label="SYM">
-              <option value="sym_attila">SYM Attila / Passing / Galaxy</option>
+            <optgroup label="SYM (≤ 150cc)">
+              <option value="sym_attila">SYM Attila / Passing / Shark 125</option>
+              <option value="sym_elegant_star">SYM Elegant / Angela / Galaxy / Star SR 125</option>
             </optgroup>
           </select>
           <div class="grid grid-cols-2 gap-2">
@@ -338,11 +349,24 @@
     };
 
     const VEHICLE_TEMPLATES = {
+      honda_ab_150: { brand: "Honda", badge: "AB", name: "Honda Air Blade 150", type: "scooter", typeLabel: "Tay ga eSP 150cc", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB (10W-30/10W-40)"], ["Dung tích nhớt láp", "120 ml"], ["Bugi chuẩn", "NGK CPR8EA-9"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25 kg/cm²"]], tip: "Động cơ 150cc sinh nhiệt cao hơn bản 125cc, ưu tiên nhớt tổng hợp 10W-40." },
+      honda_scoopy_beat: { brand: "Honda", badge: "SC", name: "Honda Scoopy / Beat / Genio", type: "scooter", typeLabel: "Tay ga eSP 110cc", specs: [["Dung tích nhớt máy", "0.65 - 0.7 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"], ["Làm mát", "Gió cưỡng bức"]], tip: "Xe nhập Indonesia dung tích nhớt nhỏ, kiểm tra thước thăm trước khi châm đủ 0.65-0.7L." },
+      honda_sh_125_150: { brand: "Honda", badge: "SH", name: "Honda SH 125i / 150i", type: "scooter", typeLabel: "Tay ga cao cấp eSP", specs: [["Dung tích nhớt máy", "0.8L (2020+) / 0.9L (2017-2019)"], ["Dung tích nhớt láp", "120 ml / 140 ml"]], tip: "Kiểm tra bố thắng sau thường xuyên vì bánh lớn tải nặng." },
+      honda_pcx_adv: { brand: "Honda", badge: "PCX", name: "Honda PCX 125 / 150 / ADV 150", type: "scooter", typeLabel: "Tay ga đường trường eSP", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"], ["Nước làm mát", "Dung dịch Honda (~0.5L)"]], tip: "Dáng xe đi xa êm ái, chú ý kiểm tra nước làm mát và áp suất lốp trước mỗi chuyến dài." },
+      honda_sonic_cbr: { brand: "Honda", badge: "CB", name: "Honda Sonic 150R / CBR150R", type: "manual", typeLabel: "Côn tay DOHC 150cc", specs: [["Dung tích nhớt máy", "1.1 Lít (định kỳ) / 1.3 Lít (rã máy) - JASO MA2"], ["Bugi chuẩn", "NGK MR9C-9N"]], tip: "Động cơ DOHC vòng tua cao, luôn dùng nhớt tổng hợp JASO MA2." },
+      honda_cub_c125: { brand: "Honda", badge: "CUB", name: "Honda Super Cub C125", type: "manual", typeLabel: "Xe số cổ điển 125cc", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MA/MA2"]], tip: "Xe số Honda rất lành tính, thay nhớt định kỳ là chạy bền bỉ." },
+      yamaha_r15_mt15: { brand: "Yamaha", badge: "R15", name: "Yamaha R15 / MT-15", type: "manual", typeLabel: "Côn tay thể thao", specs: [["Dung tích nhớt máy", "0.85L / 0.95L (thay lọc) - JASO MA2"], ["Lọc nhớt", "Lọc giấy rời"]], tip: "Vệ sinh và xịt dưỡng sên trần mỗi 500 km." },
+      yamaha_freego_latte: { brand: "Yamaha", badge: "YM", name: "Yamaha Freego / Latte / Acruzo / Nozza", type: "scooter", typeLabel: "Tay ga BlueCore 125cc", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "100 ml"]], tip: "Hộp số BlueCore chỉ chứa đúng 100ml nhớt láp, không đổ tràn." },
+      yamaha_pg1: { brand: "Yamaha", badge: "PG1", name: "Yamaha PG-1", type: "manual", typeLabel: "Xe số địa hình 115cc", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MA2"]], tip: "Nếu hay đi đường đất/mưa nhớ vệ sinh sên và lọc gió thường xuyên hơn." },
+      piaggio_medley_zip: { brand: "Piaggio", badge: "PG", name: "Piaggio Medley 125/150 / Zip 100", type: "scooter", typeLabel: "Tay ga Ý", specs: [["Dung tích nhớt máy", "1.2 - 1.3L (Medley) / 0.85L (Zip)"], ["Dung tích nhớt láp", "250 ml (Medley) / 100 ml (Zip)"]], tip: "Medley dùng lọc nhớt riêng, nhớ thay đúng chu kỳ." },
+      suzuki_gsx: { brand: "Suzuki", badge: "GSX", name: "Suzuki GSX-R150 / GSX-S150", type: "manual", typeLabel: "DOHC 150cc", specs: [["Dung tích nhớt máy", "1.3L / 1.4L (thay lọc) - JASO MA2"]], tip: "Vòng tua cao, thay đúng 1.3L nhớt tổng hợp JASO MA2." },
+      suzuki_axelo_gd: { brand: "Suzuki", badge: "SZ", name: "Suzuki Axelo / Viva / GD110", type: "manual", typeLabel: "Xe số / Côn tay ≤ 125cc", specs: [["Dung tích nhớt máy", "0.8L - 1.0L (tùy dòng) - JASO MA2"]], tip: "Động cơ Suzuki rất bền, chú ý lọc nhớt rời." },
+      sym_elegant_star: { brand: "SYM", badge: "SYM", name: "SYM Elegant / Angela / Star SR 125", type: "manual", typeLabel: "Xe số / Côn tay ≤ 125cc", specs: [["Dung tích nhớt máy", "0.8L - 1.0L - JASO MA2"]], tip: "Thay nhớt đúng hạn mỗi 2.000 km và tăng sên định kỳ." },
       honda_ab_125: { brand: "Honda", badge: "AB", name: "Honda Air Blade 125 (2018)", type: "scooter", typeLabel: "Tay ga eSP 125cc", specs: [["Dung tích nhớt máy", "0.8 Lít (800ml) - JASO MB (10W-30/10W-40)"], ["Dung tích nhớt láp", "120 ml (80W-90)"], ["Nước làm mát", "Dung dịch Honda (~0.5L)"], ["Bugi chuẩn", "NGK CPR7EA-9 / DENSO U22EPR9"], ["Lọc gió", "Giấy tẩm dầu (Không xịt hơi)"], ["Bình ắc-quy", "12V - 5Ah / 6Ah"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25-2.5 kg/cm²"], ["Kích thước lốp", "Trước: 80/90-14 • Sau: 90/90-14"]], tip: "AB 2018 rất bền. Chế độ Chuẩn Hãng giúp tiết kiệm đáng kể." },
-      honda_ab_150_160: { brand: "Honda", badge: "AB", name: "Honda Air Blade 150 / 160", type: "scooter", typeLabel: "Tay ga eSP / eSP+ 4 van", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"], ["Bugi chuẩn", "NGK LMAR8L-9 (160) / CPR8EA-9 (150)"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25 kg/cm²"]], tip: "Ưu tiên nhớt tổng hợp toàn phần 10W-40." },
+      honda_ab_150: { brand: "Honda", badge: "AB", name: "Honda Air Blade 150 / 160", type: "scooter", typeLabel: "Tay ga eSP / eSP+ 4 van", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"], ["Bugi chuẩn", "NGK LMAR8L-9 (160) / CPR8EA-9 (150)"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25 kg/cm²"]], tip: "Ưu tiên nhớt tổng hợp toàn phần 10W-40." },
       honda_vision: { brand: "Honda", badge: "VS", name: "Honda Vision", type: "scooter", typeLabel: "Tay ga eSP 110cc", specs: [["Dung tích nhớt máy", "0.7 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"], ["Làm mát", "Gió cưỡng bức"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25 kg/cm²"]], tip: "Vision đổ đúng 0.7L nhớt máy." },
       honda_lead_shmode: { brand: "Honda", badge: "HD", name: "Honda Lead 125 / SH Mode", type: "scooter", typeLabel: "Tay ga eSP / eSP+ 125cc", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"]], tip: "Nên bơm kiểm tra áp suất lốp mỗi 2 tuần." },
-      honda_sh_125_160: { brand: "Honda", badge: "SH", name: "Honda SH 125i / 150i / 160i", type: "scooter", typeLabel: "Tay ga cao cấp eSP / eSP+", specs: [["Dung tích nhớt máy", "0.8L (2020+) / 0.9L (2017-2019)"], ["Dung tích nhớt láp", "120 ml / 140 ml"]], tip: "Kiểm tra bố thắng sau thường xuyên." },
+      honda_sh_125_150: { brand: "Honda", badge: "SH", name: "Honda SH 125i / 150i / 160i", type: "scooter", typeLabel: "Tay ga cao cấp eSP / eSP+", specs: [["Dung tích nhớt máy", "0.8L (2020+) / 0.9L (2017-2019)"], ["Dung tích nhớt láp", "120 ml / 140 ml"]], tip: "Kiểm tra bố thắng sau thường xuyên." },
       honda_vario: { brand: "Honda", badge: "VR", name: "Honda Vario 125 / 160", type: "scooter", typeLabel: "Tay ga thể thao eSP / eSP+", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"]], tip: "Tránh xịt vòi áp lực cao trực diện vào két nước." },
       honda_winner: { brand: "Honda", badge: "WN", name: "Honda Winner / Winner X 150", type: "manual", typeLabel: "Côn tay DOHC 150cc", specs: [["Dung tích nhớt máy", "1.1 Lít (định kỳ) / 1.3 Lít (rã máy) - JASO MA2"], ["Lọc nhớt", "Lọc giấy rời"]], tip: "Tuyệt đối dùng nhớt chuẩn JASO MA2." },
       honda_wave_future: { brand: "Honda", badge: "WV", name: "Honda Wave / Future 125", type: "manual", typeLabel: "Xe số 110cc - 125cc", specs: [["Dung tích nhớt máy", "0.8L (Wave) / 0.7L (Future Fi) - JASO MA2"]], tip: "Thay nhớt đúng hạn là chạy bền hàng chục năm." },
