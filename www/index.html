@@ -23,6 +23,7 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openHistoryModal()" title="Lịch sử sửa xe" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-emerald-400 font-bold text-xs flex items-center justify-center">🧾</button>
         <button onclick="openGuideModal()" title="Hướng dẫn sử dụng" class="w-8 h-8 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-sky-400 font-extrabold text-xs flex items-center justify-center">?</button>
         <button onclick="requestNotifyPermission()" id="notifyBtn" title="Bật nhắc nhở" class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400">🔔</button>
         <button onclick="openGarageModal()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-red-400 flex items-center gap-1">
@@ -84,6 +85,7 @@
         </div>
       </div>
       <button onclick="toggleGpsTracking()" id="gpsToggleBtn" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 transition text-white text-xs font-bold shadow-lg shadow-red-600/20">▶ Bắt đầu chạy xe (Đo GPS)</button>
+      <p onclick="saveFavoriteGarage()" class="w-full mt-2 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700 text-sky-400 text-[11px] font-semibold">📍 Lưu vị trí hiện tại làm Tiệm sửa xe quen</button>
       <p id="gpsError" class="hidden text-[11px] text-red-400 mt-2 text-center"></p>
     </div>
 
@@ -148,6 +150,7 @@
           <p id="infoNote" class="text-zinc-400 text-[11px] mt-1"></p>
         </div>
       </div>
+      <button onclick="searchLivePrice()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold mb-2">🔍 Tra giá mới nhất trên mạng</button>
       <button onclick="closeInfoModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Đã hiểu</button>
     </div>
   </div>
@@ -173,6 +176,7 @@
       <label class="block text-xs text-zinc-400 mb-1">Số ODO lúc làm (km):</label>
       <input id="serviceOdoInput" type="number" inputmode="numeric" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-lg font-bold focus:outline-none focus:border-red-500 mb-3" />
       <label class="block text-xs text-zinc-400 mb-1">Ghi chú loại nhớt / phụ tùng / giá tiền:</label>
+      <input id="serviceCostInput" type="number" inputmode="numeric" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs font-bold focus:outline-none focus:border-emerald-500 mb-3" placeholder="Số tiền thực tế (VD: 150000)" />
       <input id="serviceNoteInput" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs focus:outline-none focus:border-red-500" placeholder="VD: Motul 5W40 - 180k" />
       <div class="flex gap-2 mt-4">
         <button onclick="closeServiceModal()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-bold">Đóng</button>
@@ -631,6 +635,151 @@
   <script>
     function openGuideModal() { document.getElementById("guideModal").classList.replace("hidden", "flex"); }
     function closeGuideModal() { document.getElementById("guideModal").classList.replace("flex", "hidden"); }
+  </script>
+
+  <div id="historyModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-900 border-t sm:border border-zinc-700 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 max-h-[88vh] overflow-y-auto space-y-3">
+      <div class="flex items-start justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Nhật ký bảo dưỡng</span>
+          <h3 class="text-base font-extrabold text-white">Lịch sử sửa xe & Chi tiêu</h3>
+        </div>
+        <button onclick="closeHistoryModal()" class="text-zinc-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="rounded-xl bg-emerald-950/30 border border-emerald-500/40 p-3 flex items-center justify-between">
+        <span class="text-xs text-emerald-200">Tổng chi phí đã ghi nhận:</span>
+        <span id="historyTotalCost" class="text-base font-extrabold text-emerald-400">0 đ</span>
+      </div>
+      <div id="historyList" class="space-y-2 text-xs"></div>
+      <button onclick="closeHistoryModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 text-white text-xs font-bold">Đóng</button>
+    </div>
+  </div>
+
+  <div id="garagePromptModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-amber-500/50 rounded-2xl w-full max-w-sm p-5 space-y-3 text-center">
+      <div class="text-3xl">🔧</div>
+      <h3 class="text-base font-extrabold text-white">Phát hiện bạn đang ở gần Gara!</h3>
+      <p id="garagePromptText" class="text-xs text-zinc-300">Có phải bạn vừa ghé tiệm sửa xe / bảo dưỡng không?</p>
+      <div class="flex gap-2 pt-2">
+        <button onclick="dismissGaragePrompt()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-bold">Không phải</button>
+        <button onclick="acceptGaragePrompt()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Đúng rồi, ghi lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentInfoItemId = null;
+    const GARAGE_STORAGE = "motocare_fav_garages";
+    let lastGaragePromptTime = 0;
+
+    // Ghi đè openInfoModal để lưu item hiện tại cho nút Tra giá
+    const _origOpenInfo = window.openInfoModal;
+    window.openInfoModal = function(id) {
+      currentInfoItemId = id;
+      if (_origOpenInfo) _origOpenInfo(id);
+    };
+
+    function searchLivePrice() {
+      if (!currentInfoItemId) return;
+      const bike = getActiveVehicle();
+      const info = ITEM_KNOWLEDGE[currentInfoItemId];
+      const year = new Date().getFullYear();
+      const q = encodeURIComponent(`giá thay ${info.title} ${bike.name} mới nhất ${year}`);
+      window.open("https://www.google.com/search?q=" + q, "_blank");
+    }
+
+    // Lưu lịch sử khi bấm Xác nhận xong
+    const _origConfirmService = window.confirmService;
+    window.confirmService = function() {
+      const doneOdo = parseInt(document.getElementById("serviceOdoInput").value, 10);
+      const costVal = parseInt(document.getElementById("serviceCostInput")?.value || "0", 10) || 0;
+      const noteVal = document.getElementById("serviceNoteInput").value.trim();
+      const b = getActiveVehicle();
+      const item = b.items.find(i => i.id === activeServiceItemId);
+      if (item && !isNaN(doneOdo)) {
+        if (!b.history) b.history = [];
+        b.history.unshift({
+          date: new Date().toLocaleDateString("vi-VN"),
+          itemName: item.name,
+          odo: doneOdo,
+          cost: costVal,
+          note: noteVal
+        });
+      }
+      if (document.getElementById("serviceCostInput")) document.getElementById("serviceCostInput").value = "";
+      if (_origConfirmService) _origConfirmService();
+    };
+
+    function openHistoryModal() {
+      const b = getActiveVehicle();
+      const list = b.history || [];
+      const total = list.reduce((s, r) => s + (r.cost || 0), 0);
+      document.getElementById("historyTotalCost").textContent = total.toLocaleString("vi-VN") + " đ";
+      document.getElementById("historyList").innerHTML = list.length
+        ? list.map(r => `
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-white">${r.itemName}</div>
+                <div class="text-[11px] text-zinc-400">${r.date} • ODO: ${Number(r.odo).toLocaleString("vi-VN")} km</div>
+                ${r.note ? `<div class="text-[11px] text-zinc-500 mt-0.5">${r.note}</div>` : ""}
+              </div>
+              <div class="font-bold text-emerald-400 shrink-0">${r.cost ? r.cost.toLocaleString("vi-VN") + " đ" : "—"}</div>
+            </div>`).join("")
+        : '<div class="text-center py-6 text-zinc-500">Chưa có lịch sử sửa xe nào. Khi bạn bấm <b>Đã làm</b> ở bất kỳ hạng mục nào, app sẽ tự lưu lại tại đây!</div>';
+      document.getElementById("historyModal").classList.replace("hidden", "flex");
+    }
+    function closeHistoryModal() { document.getElementById("historyModal").classList.replace("flex", "hidden"); }
+
+    // Lưu & phát hiện Tiệm sửa xe quen (Geofencing)
+    function saveFavoriteGarage() {
+      if (!navigator.geolocation) return alert("Thiết bị không hỗ trợ GPS.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        const name = prompt("Đặt tên cho tiệm sửa xe quen này:", "Tiệm sửa xe quen") || "Tiệm sửa xe quen";
+        const saved = JSON.parse(localStorage.getItem(GARAGE_STORAGE) || "[]");
+        saved.push({ name, lat: pos.coords.latitude, lon: pos.coords.longitude });
+        localStorage.setItem(GARAGE_STORAGE, JSON.stringify(saved));
+        alert("Đã lưu: " + name + "! Lần sau ghé gần đây app sẽ tự hỏi bạn.");
+      }, () => alert("Vui lòng bật GPS để lưu vị trí tiệm."));
+    }
+
+    async function checkNearbyGarage(lat, lon) {
+      if (Date.now() - lastGaragePromptTime < 30 * 60 * 1000) return; // Tránh hỏi lặp trong 30 phút
+      // 1. Kiểm tra Tiệm quen đã lưu (bán kính 80m)
+      const favs = JSON.parse(localStorage.getItem(GARAGE_STORAGE) || "[]");
+      for (const g of favs) {
+        if (haversineMeters(lat, lon, g.lat, g.lon) <= 80) {
+          showGaragePrompt(`Có vẻ bạn đang ở gần "${g.name}". Có phải bạn vào sửa/bảo dưỡng xe không?`);
+          return;
+        }
+      }
+      // 2. Quét bản đồ OpenStreetMap (bán kính 60m)
+      try {
+        const q = `[out:json][timeout:5];(node["shop"="motorcycle_repair"](around:60,${lat},${lon});node["shop"="car_repair"](around:60,${lat},${lon});node["amenity"="car_wash"](around:60,${lat},${lon}););out 1;`;
+        const res = await fetch("https://overpass-api.de/api/interpreter?data=" + encodeURIComponent(q));
+        const data = await res.json();
+        if (data.elements && data.elements.length > 0) {
+          const n = data.elements[0].tags?.name || "tiệm sửa xe / gara";
+          showGaragePrompt(`Có vẻ bạn đang ở gần ${n}. Có phải bạn vào sửa/bảo dưỡng xe không?`);
+        }
+      } catch (e) {}
+    }
+
+    function showGaragePrompt(msg) {
+      lastGaragePromptTime = Date.now();
+      document.getElementById("garagePromptText").textContent = msg;
+      document.getElementById("garagePromptModal").classList.replace("hidden", "flex");
+    }
+    function dismissGaragePrompt() { document.getElementById("garagePromptModal").classList.replace("flex", "hidden"); }
+    function acceptGaragePrompt() { dismissGaragePrompt(); setFilter("urgent"); }
+
+    // Tự động kiểm tra gara khi GPS có tọa độ mới
+    const _origWatch = navigator.geolocation.watchPosition.bind(navigator.geolocation);
+    navigator.geolocation.watchPosition = function(ok, err, opt) {
+      return _origWatch(pos => {
+        if (ok) ok(pos);
+        if ((pos.coords.speed || 0) < 1.5) checkNearbyGarage(pos.coords.latitude, pos.coords.longitude);
+      }, err, opt);
+    };
   </script>
 </body>
 </html>
