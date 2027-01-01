@@ -683,6 +683,14 @@
         <span id="historyTotalCost" class="text-base font-extrabold text-emerald-400">0 đ</span>
       </div>
       <div id="historyList" class="space-y-2 text-xs"></div>
+      
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="exportBackupData()" class="py-2 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 text-[11px] font-bold">⬇️ Sao lưu (.json)</button>
+        <label class="py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[11px] font-bold text-center cursor-pointer">
+          ⬆️ Khôi phục
+          <input type="file" accept=".json,application/json" onchange="importBackupData(event)" class="hidden" />
+        </label>
+      </div>
       <button onclick="closeHistoryModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 text-white text-xs font-bold">Đóng</button>
     </div>
   </div>
