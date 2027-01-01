@@ -3,16 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MotoCare Pro v4 - Bảo Dưỡng & GPS</title>
+  <title>MotoCare Pro v5 - Bảo Dưỡng, GPS & Giá Thị Trường</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
-    body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: #09090b;
-      color: #f4f4f5;
-      -webkit-tap-highlight-color: transparent;
-    }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #09090b; color: #f4f4f5; -webkit-tap-highlight-color: transparent; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -87,13 +82,11 @@
           <div class="text-xl font-extrabold text-white mt-0.5"><span id="tripSpeed">0</span> <span class="text-xs text-amber-400">km/h</span></div>
         </div>
       </div>
-      <div class="flex gap-2">
-        <button onclick="toggleGpsTracking()" id="gpsToggleBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 transition text-white text-xs font-bold shadow-lg shadow-red-600/20">▶ Bắt đầu chạy xe (Đo GPS)</button>
-      </div>
+      <button onclick="toggleGpsTracking()" id="gpsToggleBtn" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 transition text-white text-xs font-bold shadow-lg shadow-red-600/20">▶ Bắt đầu chạy xe (Đo GPS)</button>
       <p id="gpsError" class="hidden text-[11px] text-red-400 mt-2 text-center"></p>
     </div>
 
-    <div id="alertBanner" class="hidden rounded-2xl border p-3.5 text-xs space-y-1.5"></div>
+    <div id="alertBanner" class="hidden rounded-2xl border p-3.5 text-xs space-y-2"></div>
 
     <div class="flex items-center justify-between bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5">
       <div class="text-[11px] text-zinc-300 font-semibold pl-1">Chế độ chu kỳ:</div>
@@ -129,11 +122,41 @@
     </div>
   </section>
 
+  <!-- MODAL GIẢI THÍCH KỸ THUẬT & GIÁ THỊ TRƯỜNG -->
+  <div id="infoModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-900 border-t sm:border border-zinc-700 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-2 border-b border-zinc-800 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Tư vấn kỹ thuật & Giá thị trường</span>
+          <h3 id="infoModalTitle" class="text-base font-extrabold text-white mt-0.5">Nhớt máy động cơ</h3>
+        </div>
+        <button onclick="closeInfoModal()" class="text-zinc-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3 text-xs leading-relaxed">
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3">
+          <div class="font-bold text-red-400 mb-1">🔧 Tại sao cần thay đúng hạn?</div>
+          <p id="infoWhy" class="text-zinc-300"></p>
+        </div>
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3">
+          <div class="font-bold text-amber-400 mb-1">⚠️ Hậu quả nếu cố chạy quá hạn:</div>
+          <p id="infoRisk" class="text-zinc-300"></p>
+        </div>
+        <div class="rounded-xl bg-emerald-950/30 border border-emerald-500/40 p-3">
+          <div class="font-bold text-emerald-400 mb-1">💰 Giá thị trường hợp lý (Đã gồm công):</div>
+          <p id="infoPrice" class="text-white font-semibold text-sm"></p>
+          <p id="infoNote" class="text-zinc-400 text-[11px] mt-1"></p>
+        </div>
+      </div>
+      <button onclick="closeInfoModal()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">Đã hiểu</button>
+    </div>
+  </div>
+
+  <!-- MODAL CẬP NHẬT ODO -->
   <div id="odoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-sm p-5">
       <h3 class="text-base font-bold text-white mb-1">Cập nhật số ODO mới</h3>
-      <p class="text-xs text-zinc-400 mb-4">Nhập số km hiện tại trên đồng hồ công-tơ-mét của xe:</p>
-      <input id="odoInput" type="number" inputmode="numeric" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xl font-bold focus:outline-none focus:border-red-500" placeholder="Ví dụ: 33200" />
+      <p class="text-xs text-zinc-400 mb-4">Nhập số km hiện tại trên đồng hồ xe:</p>
+      <input id="odoInput" type="number" inputmode="numeric" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xl font-bold focus:outline-none focus:border-red-500" />
       <div class="flex gap-2 mt-4">
         <button onclick="closeOdoModal()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-bold">Hủy</button>
         <button onclick="saveOdo()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold">Lưu ODO</button>
@@ -141,14 +164,15 @@
     </div>
   </div>
 
+  <!-- MODAL HOÀN THÀNH BẢO DƯỠNG -->
   <div id="serviceModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-sm p-5">
       <h3 id="serviceModalTitle" class="text-base font-bold text-white mb-1">Xác nhận đã bảo dưỡng</h3>
-      <p class="text-xs text-zinc-400 mb-4">Ghi nhận mốc ODO vừa thực hiện thay thế / bảo dưỡng:</p>
+      <p class="text-xs text-zinc-400 mb-4">Ghi nhận mốc ODO vừa thực hiện:</p>
       <label class="block text-xs text-zinc-400 mb-1">Số ODO lúc làm (km):</label>
       <input id="serviceOdoInput" type="number" inputmode="numeric" class="w-full px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-lg font-bold focus:outline-none focus:border-red-500 mb-3" />
-      <label class="block text-xs text-zinc-400 mb-1">Ghi chú loại nhớt / phụ tùng (tùy chọn):</label>
-      <input id="serviceNoteInput" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs focus:outline-none focus:border-red-500" placeholder="VD: Motul Scooter Power LE 5W40" />
+      <label class="block text-xs text-zinc-400 mb-1">Ghi chú loại nhớt / phụ tùng / giá tiền:</label>
+      <input id="serviceNoteInput" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs focus:outline-none focus:border-red-500" placeholder="VD: Motul 5W40 - 180k" />
       <div class="flex gap-2 mt-4">
         <button onclick="closeServiceModal()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-bold">Đóng</button>
         <button onclick="confirmService()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Xác nhận xong</button>
@@ -156,56 +180,48 @@
     </div>
   </div>
 
+  <!-- MODAL GARAGE -->
   <div id="garageModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-zinc-900 border-t sm:border border-zinc-700 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-bold text-white">Garage Xe Của Anh</h3>
+        <h3 class="text-base font-bold text-white">Garage Xe</h3>
         <button onclick="closeGarageModal()" class="text-zinc-400 hover:text-white text-sm font-bold px-2 py-1">✕</button>
       </div>
       <div id="savedVehiclesList" class="space-y-2 mb-5"></div>
       <div class="border-t border-zinc-800 pt-4">
         <h4 class="text-xs font-bold uppercase tracking-wider text-red-400 mb-3">+ Thêm xe mới từ thư viện hãng</h4>
         <div class="space-y-3">
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Chọn Hãng & Dòng xe:</label>
-            <select id="modelSelect" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs font-semibold focus:outline-none focus:border-red-500">
-              <optgroup label="HONDA">
-                <option value="honda_ab_125">Honda Air Blade 125 (2016 - 2019)</option>
-                <option value="honda_ab_150_160">Honda Air Blade 150 / 160 (2020 - 2025)</option>
-                <option value="honda_vision">Honda Vision (Tất cả các đời)</option>
-                <option value="honda_lead_shmode">Honda Lead 125 / SH Mode</option>
-                <option value="honda_sh_125_160">Honda SH 125i / 150i / 160i</option>
-                <option value="honda_vario">Honda Vario 125 / 160 / Click</option>
-                <option value="honda_winner">Honda Winner / Winner X 150 (Côn tay)</option>
-                <option value="honda_wave_future">Honda Wave Alpha / RSX / Future 125 (Xe số)</option>
-              </optgroup>
-              <optgroup label="YAMAHA">
-                <option value="yamaha_exciter">Yamaha Exciter 150 / 155 VVA (Côn tay)</option>
-                <option value="yamaha_nvx">Yamaha NVX 155 VVA</option>
-                <option value="yamaha_grande_janus">Yamaha Grande Hybrid / Janus</option>
-                <option value="yamaha_sirius_jupiter">Yamaha Sirius / Jupiter (Xe số)</option>
-              </optgroup>
-              <optgroup label="PIAGGIO / VESPA">
-                <option value="vespa_iget">Vespa Sprint / Primavera / Liberty iGet</option>
-              </optgroup>
-              <optgroup label="SUZUKI">
-                <option value="suzuki_raider">Suzuki Raider R150 / Satria F150 (Côn tay)</option>
-                <option value="suzuki_burgman">Suzuki Burgman Street / Impulse</option>
-              </optgroup>
-              <optgroup label="SYM">
-                <option value="sym_attila">SYM Attila / Passing / Galaxy</option>
-              </optgroup>
-            </select>
-          </div>
+          <select id="modelSelect" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs font-semibold">
+            <optgroup label="HONDA">
+              <option value="honda_ab_125">Honda Air Blade 125 (2016 - 2019)</option>
+              <option value="honda_ab_150_160">Honda Air Blade 150 / 160 (2020 - 2025)</option>
+              <option value="honda_vision">Honda Vision (Tất cả các đời)</option>
+              <option value="honda_lead_shmode">Honda Lead 125 / SH Mode</option>
+              <option value="honda_sh_125_160">Honda SH 125i / 150i / 160i</option>
+              <option value="honda_vario">Honda Vario 125 / 160 / Click</option>
+              <option value="honda_winner">Honda Winner / Winner X 150 (Côn tay)</option>
+              <option value="honda_wave_future">Honda Wave Alpha / RSX / Future 125 (Xe số)</option>
+            </optgroup>
+            <optgroup label="YAMAHA">
+              <option value="yamaha_exciter">Yamaha Exciter 150 / 155 VVA (Côn tay)</option>
+              <option value="yamaha_nvx">Yamaha NVX 155 VVA</option>
+              <option value="yamaha_grande_janus">Yamaha Grande Hybrid / Janus</option>
+              <option value="yamaha_sirius_jupiter">Yamaha Sirius / Jupiter (Xe số)</option>
+            </optgroup>
+            <optgroup label="PIAGGIO / VESPA">
+              <option value="vespa_iget">Vespa Sprint / Primavera / Liberty iGet</option>
+            </optgroup>
+            <optgroup label="SUZUKI">
+              <option value="suzuki_raider">Suzuki Raider R150 / Satria F150 (Côn tay)</option>
+              <option value="suzuki_burgman">Suzuki Burgman Street / Impulse</option>
+            </optgroup>
+            <optgroup label="SYM">
+              <option value="sym_attila">SYM Attila / Passing / Galaxy</option>
+            </optgroup>
+          </select>
           <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs text-zinc-400 mb-1">Màu sắc / Tên gọi:</label>
-              <input id="newBikeColor" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs" placeholder="VD: Trắng Đen / Xe vợ" />
-            </div>
-            <div>
-              <label class="block text-xs text-zinc-400 mb-1">ODO hiện tại (km):</label>
-              <input id="newBikeOdo" type="number" inputmode="numeric" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs font-bold" placeholder="15000" />
-            </div>
+            <input id="newBikeColor" type="text" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs" placeholder="Màu sắc / Tên gọi" />
+            <input id="newBikeOdo" type="number" inputmode="numeric" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white text-xs font-bold" placeholder="ODO (km)" />
           </div>
           <button onclick="addNewVehicle()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Thêm vào Garage</button>
         </div>
@@ -213,6 +229,114 @@
     </div>
   </div>
   <script>
+    const ITEM_KNOWLEDGE = {
+      wash: {
+        title: "Rửa xe & Dưỡng nhám/nhựa",
+        why: "Bùn đất, nước mưa axit và bụi phanh bám lâu ngày làm kẹt heo dầu phanh đĩa, rỉ sét cổ pô, ốc gầm và bạc màu dàn nhựa nhám.",
+        risk: "Bó kẹt phanh đĩa, mòn đĩa thắng nhanh, rỉ mục khung sườn hoặc giắc điện cảm biến.",
+        price: "25.000đ – 50.000đ (Rửa thường / bọt tuyết)",
+        note: "Tránh dùng vòi áp lực cao xịt thẳng vào két nước tản nhiệt, ổ khóa Smartkey và họng pô."
+      },
+      oil: {
+        title: "Nhớt máy động cơ",
+        why: "Nhớt máy bôi trơn piston, trục khuỷu, làm mát động cơ và cuốn trôi mạt kim loại sinh ra trong quá trình đốt cháy.",
+        risk: "Chạy quá hạn khiến nhớt biến chất thành bùn đặc, gây nóng máy, ì ga, xước lòng xi-lanh (lột dên, tốn 3–5 triệu làm lại máy).",
+        price: "110.000đ – 150.000đ (Nhớt hãng / Bán tổng hợp) • 180.000đ – 260.000đ (Nhớt tổng hợp toàn phần)",
+        note: "Xe tay ga chọn chuẩn JASO MB; xe số/côn tay chọn chuẩn JASO MA/MA2. Không cần mua phụ gia súc rửa động cơ đắt tiền."
+      },
+      gear_oil: {
+        title: "Nhớt láp (Nhớt hộp số tay ga)",
+        why: "Bôi trơn hệ thống bánh răng truyền động ở bánh sau xe tay ga — nơi chịu tải nặng mỗi khi thốc ga hoặc chở 2 người.",
+        risk: "Hết nhớt hoặc nước vào làm mòn bánh răng gây tiếng hú 'o o' rất khó chịu ở bánh sau; thay cả bộ nhông láp tốn 1,2 – 2 triệu đồng.",
+        price: "40.000đ – 75.000đ / tuýp (120ml)",
+        note: "Quy tắc dễ nhớ: 3 lần thay nhớt máy = 1 lần thay nhớt láp. Nếu xe lội nước ngập quá trục bánh sau thì phải thay ngay."
+      },
+      cvt_clean: {
+        title: "Vệ sinh bộ nồi (CVT)",
+        why: "Bụi bố ba càng tích tụ trong lốc nồi làm bố bắt không đều vào chuông nồi khi lên ga.",
+        risk: "Xe bị rung đầu giật cục ở dải tốc độ 20–30 km/h, gào máy nhưng xe không vọt, gây hao xăng.",
+        price: "80.000đ – 150.000đ (Công vệ sinh sạch bằng xăng/dung dịch & tra mỡ chịu nhiệt)",
+        note: "Chỉ vệ sinh làm sạch, KHÔNG nghe thợ dụ dán lại bố ba càng hoặc thay cả bộ nồi mới khi bố còn dày."
+      },
+      air_filter: {
+        title: "Lọc gió động cơ",
+        why: "Ngăn bụi bẩn vào buồng đốt và đảm bảo tỷ lệ hòa khí (xăng + gió) chuẩn xác.",
+        risk: "Lọc gió nghẹt bụi làm thiếu oxy, xe chạy cực kỳ hao xăng (tốn thêm 15–20%), hụt ga và ra khói đen.",
+        price: "90.000đ – 150.000đ (Lọc gió zin chính hãng)",
+        note: "Xe đời mới dùng lọc giấy tẩm dầu — dơ là thay mới, tuyệt đối không dùng vòi hơi xịt vì sẽ làm rách màng lọc và bay hết lớp dầu bắt bụi."
+      },
+      spark_plug: {
+        title: "Bugi đánh lửa",
+        why: "Tạo tia lửa điện đốt cháy hỗn hợp xăng gió hàng nghìn lần mỗi phút. Đầu cực bugi mòn theo thời gian làm tia lửa yếu.",
+        risk: "Khó đề nổ vào buổi sáng, hụt ga giữa chừng, chết máy đột ngột khi trời mưa hoặc hao xăng.",
+        price: "70.000đ – 110.000đ (Bugi thường NGK/Denso) • 220.000đ – 280.000đ (Bugi Iridium)",
+        note: "Mua đúng mã chân bugi của hãng (VD: AB 2018 dùng NGK CPR7EA-9), tránh lắp sai độ dài ren gây đội piston."
+      },
+      belt: {
+        title: "Dây curoa & Bi nồi",
+        why: "Dây curoa truyền lực từ động cơ ra bánh sau. Sau 20.000–24.000 km cao su bị lão hóa, nứt chân chim ở các rãnh răng.",
+        risk: "Đứt dây curoa đột ngột giữa đường (phải dắt bộ), mảnh dây văng làm vỡ lốc nồi hoặc kẹt bánh sau rất nguy hiểm.",
+        price: "380.000đ – 520.000đ (Dây curoa zin Bando/Mitsuboshi) • 120.000đ – 180.000đ (Bộ 6 viên bi nồi)",
+        note: "Nếu bi nồi chưa bị móp cạnh (mòn vẹt) thì chỉ cần thay dây curoa, giữ lại bi nồi zin chạy tiếp cho tiết kiệm."
+      },
+      brake_pads: {
+        title: "Bố thắng (Má phanh) trước & sau",
+        why: "Chịu ma sát trực tiếp để giảm tốc độ. Khi rãnh chỉ báo mòn trên bố thắng biến mất là lúc phải thay.",
+        risk: "Phần đế sắt của bố thắng cạ trực tiếp vào đĩa phanh hoặc đùm bánh, làm xước nát đĩa thắng (thay đĩa tốn thêm 400k–700k) và mất phanh.",
+        price: "120.000đ – 220.000đ (Bố đĩa trước) • 110.000đ – 160.000đ (Bố đùm sau)",
+        note: "Nên chọn bố thắng chính hãng hoặc Elig/Nissin để không bị kêu rít và ăn mòn đĩa."
+      },
+      coolant: {
+        title: "Nước làm mát / Két nước",
+        why: "Giải nhiệt cho động cơ tay ga/côn tay khi chạy đường dài hoặc kẹt xe liên tục.",
+        risk: "Cạn nước làm mát gây quá nhiệt, thổi ron quy-lát, cong vênh đầu bò (chi phí đại tu máy lên tới vài triệu đồng).",
+        price: "50.000đ – 90.000đ (Châm thêm bình phụ) • 130.000đ – 180.000đ (Súc rửa & thay mới toàn bộ)",
+        note: "Chỉ dùng nước làm mát chuyên dụng (xanh hoặc đỏ), tuyệt đối không châm nước lã/nước suối vì sẽ gây đóng cặn gỉ két nước."
+      },
+      injector: {
+        title: "Vệ sinh kim phun & họng ga",
+        why: "Cặn bẩn từ xăng tích tụ làm tắc các lỗ phun tơi siêu nhỏ trên đầu kim phun Fi và bám muội than quanh bướm ga.",
+        risk: "Xe bị hụt ga đầu (vặn ga bị khựng 1 nhịp mới vọt), garanti không đều, dễ tắt máy khi dừng đèn đỏ và hao xăng.",
+        price: "120.000đ – 200.000đ (Súc kim phun bằng máy siêu âm + vệ sinh họng ga)",
+        note: "Không cần làm quá thường xuyên; chỉ làm khi thấy xe có dấu hiệu hụt ga hoặc sau mỗi 15.000–20.000 km."
+      },
+      battery: {
+        title: "Bình ắc-quy (Battery)",
+        why: "Cung cấp điện cho hệ thống phun xăng Fi, khóa Smartkey, đèn LED và củ đề. Tuổi thọ trung bình ắc-quy khô khoảng 2–3 năm.",
+        risk: "Xe tay ga không có cần đạp khởi động — bình chết đột ngột là xe nằm im tại chỗ, không mở được khóa Smartkey.",
+        price: "280.000đ – 420.000đ (Bình GS / Globe / Yuasa chính hãng 12V-5Ah/6Ah)",
+        note: "Thường tiệm sẽ thu lại bình cũ giảm trừ được khoảng 20.000đ – 30.000đ."
+      },
+      tires: {
+        title: "Lốp xe (Vỏ trước & sau)",
+        why: "Rãnh gai lốp giúp thoát nước và bám đường khi phanh gấp hoặc vào cua. Cao su lốp sau 2–3 năm cũng bị chai cứng.",
+        risk: "Trượt bánh té ngã khi đi trời mưa, đường trơn; lốp mòn mỏng dễ cán đinh và nổ lốp khi chạy tốc độ cao.",
+        price: "380.000đ – 550.000đ (Lốp trước) • 450.000đ – 680.000đ (Lốp sau - IRC/Dunlop/Michelin)",
+        note: "Khi thay lốp không săm, nên kiểm tra luôn chân van cao su (chỉ 20k–30k) để tránh xì hơi ngầm."
+      },
+      chain_lube: {
+        title: "Vệ sinh & Xịt dưỡng sên",
+        why: "Sên trần tiếp xúc trực tiếp cát bụi và nước mưa làm khô phốt cao su và mài mòn mắt sên.",
+        risk: "Sên kêu xào xạc khó chịu, nhanh giãn phải tăng sên liên tục và giảm một nửa tuổi thọ bộ nhông dĩa.",
+        price: "15.000đ – 30.000đ (Công rửa & xịt dưỡng tại tiệm) • Hoặc tự mua chai xịt 90.000đ dùng 6 tháng",
+        note: "Không dùng nhớt thải để tra sên vì nhớt thải kéo theo cát bụi làm mài mòn nhông cực nhanh."
+      },
+      oil_filter: {
+        title: "Lọc nhớt động cơ",
+        why: "Giữ lại các mạt kim loại siêu nhỏ và muội than trước khi nhớt được bơm lên nuôi trục cam, xú-páp.",
+        risk: "Lọc nghẹt làm giảm áp suất bơm nhớt lên đầu bò, gây kêu cò và mòn cam cò.",
+        price: "50.000đ – 90.000đ (Lọc giấy chính hãng)",
+        note: "Lắp đúng chiều ron cao su của lọc nhớt để không bị tụt áp nhớt."
+      },
+      sprocket: {
+        title: "Bộ Nhông Sên Dĩa (NSD)",
+        why: "Truyền lực kéo từ hộp số ra bánh sau. Khi răng nhông/dĩa nhọn hoắt như răng cá mập và sên giãn hết nấc tăng là phải thay cả bộ.",
+        risk: "Nhảy sên, tuột xích hoặc đứt sên khi đang tăng tốc gây kẹt bánh sau cực kỳ nguy hiểm.",
+        price: "320.000đ – 550.000đ (Trọn bộ DID / Hodaka / Chính hãng đã gồm công lắp)",
+        note: "Luôn thay đồng bộ cả 3 món (Nhông + Sên + Dĩa), không thay lẻ từng món vì đồ cũ sẽ phá đồ mới rất nhanh."
+      }
+    };
+
     const VEHICLE_TEMPLATES = {
       honda_ab_125: { brand: "Honda", badge: "AB", name: "Honda Air Blade 125 (2018)", type: "scooter", typeLabel: "Tay ga eSP 125cc", specs: [["Dung tích nhớt máy", "0.8 Lít (800ml) - JASO MB (10W-30/10W-40)"], ["Dung tích nhớt láp", "120 ml (80W-90)"], ["Nước làm mát", "Dung dịch Honda (~0.5L)"], ["Bugi chuẩn", "NGK CPR7EA-9 / DENSO U22EPR9"], ["Lọc gió", "Giấy tẩm dầu (Không xịt hơi)"], ["Bình ắc-quy", "12V - 5Ah / 6Ah"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25-2.5 kg/cm²"], ["Kích thước lốp", "Trước: 80/90-14 • Sau: 90/90-14"]], tip: "AB 2018 rất bền. Chế độ Chuẩn Hãng giúp tiết kiệm đáng kể." },
       honda_ab_150_160: { brand: "Honda", badge: "AB", name: "Honda Air Blade 150 / 160", type: "scooter", typeLabel: "Tay ga eSP / eSP+ 4 van", specs: [["Dung tích nhớt máy", "0.8 Lít - JASO MB"], ["Dung tích nhớt láp", "120 ml"], ["Bugi chuẩn", "NGK LMAR8L-9 (160) / CPR8EA-9 (150)"], ["Áp suất lốp", "Trước: 2.0 • Sau: 2.25 kg/cm²"]], tip: "Ưu tiên nhớt tổng hợp toàn phần 10W-40." },
@@ -249,12 +373,12 @@
       }
       return [common[0], common[1], { id: "chain_lube", name: "Vệ sinh & Xịt dưỡng sên", heavy: 700, oem: 1000, desc: "Giữ sên êm, chống rỉ sét", lastOdo: 32000, note: "" }, { id: "oil_filter", name: "Lọc nhớt động cơ", heavy: 6000, oem: 8000, desc: "Lọc mạt sắt", lastOdo: 28000, note: "" }, common[2], common[3], { id: "sprocket", name: "Bộ Nhông Sên Dĩa (NSD)", heavy: 18000, oem: 22000, desc: "Thay cả bộ khi sên chùng", lastOdo: 18000, note: "" }, common[4], common[5], common[6], common[7], common[8]];
     }
-    const STORAGE_KEY = "motocare_garage_v4";
+    const STORAGE_KEY = "motocare_garage_v5";
     let state = loadState(), currentTab = "maintenance", currentFilter = "all", activeServiceItemId = null;
     let watchId = null, isTracking = false, lastPos = null, tripMeters = 0;
 
     function loadState() {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("motocare_garage_v3") || localStorage.getItem("motocare_garage_v2");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("motocare_garage_v4") || localStorage.getItem("motocare_garage_v3") || localStorage.getItem("motocare_garage_v2");
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
@@ -276,6 +400,18 @@
     function getActiveVehicle() { return state.vehicles.find(v => v.id === state.activeId) || state.vehicles[0]; }
     function setMode(mode) { state.mode = mode; saveState(); renderAll(); }
 
+    function openInfoModal(itemId) {
+      const info = ITEM_KNOWLEDGE[itemId];
+      if (!info) return;
+      document.getElementById("infoModalTitle").textContent = info.title;
+      document.getElementById("infoWhy").textContent = info.why;
+      document.getElementById("infoRisk").textContent = info.risk;
+      document.getElementById("infoPrice").textContent = info.price;
+      document.getElementById("infoNote").textContent = "💡 Mẹo tránh bị vẽ: " + info.note;
+      document.getElementById("infoModal").classList.replace("hidden", "flex");
+    }
+    function closeInfoModal() { document.getElementById("infoModal").classList.replace("flex", "hidden"); }
+
     function haversineMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000, toRad = x => x * Math.PI / 180;
       const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
@@ -291,7 +427,7 @@
         isTracking = true; tripMeters = 0; lastPos = null;
         document.getElementById("tripKm").textContent = "0.00"; document.getElementById("tripSpeed").textContent = "0";
         btn.textContent = "⏹ Dừng & Cộng vào ODO";
-        btn.className = "flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-zinc-950 text-xs font-extrabold shadow-lg";
+        btn.className = "w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-zinc-950 text-xs font-extrabold shadow-lg";
         dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
         status.textContent = "Đang dò GPS...";
         watchId = navigator.geolocation.watchPosition(pos => {
@@ -320,7 +456,7 @@
       if (watchId !== null) navigator.geolocation.clearWatch(watchId);
       watchId = null; isTracking = false;
       document.getElementById("gpsToggleBtn").textContent = "▶ Bắt đầu chạy xe (Đo GPS)";
-      document.getElementById("gpsToggleBtn").className = "flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 transition text-white text-xs font-bold shadow-lg shadow-red-600/20";
+      document.getElementById("gpsToggleBtn").className = "w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 transition text-white text-xs font-bold shadow-lg shadow-red-600/20";
       document.getElementById("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-zinc-600";
       document.getElementById("gpsStatus").textContent = "Sẵn sàng";
       document.getElementById("tripSpeed").textContent = "0";
@@ -359,15 +495,45 @@
         let badgeClass = "bg-emerald-500/15 text-emerald-400 border-emerald-500/30", barClass = "bg-emerald-500", statusText = `Còn ${remainKm.toLocaleString("vi-VN")} km`;
         if (status === "overdue") { badgeClass = "bg-red-500/20 text-red-400 border-red-500/40"; barClass = "bg-red-500"; statusText = `Quá hạn ${Math.abs(remainKm).toLocaleString("vi-VN")} km!`; }
         else if (status === "soon") { badgeClass = "bg-amber-500/20 text-amber-300 border-amber-500/40"; barClass = "bg-amber-400"; statusText = `Còn ${remainKm.toLocaleString("vi-VN")} km nữa`; }
-        itemsHtml.push(`<div class="rounded-2xl bg-zinc-900 border ${status === 'overdue' ? 'border-red-500/50' : status === 'soon' ? 'border-amber-500/40' : 'border-zinc-800'} p-3.5 transition"><div class="flex items-start justify-between gap-2 mb-1.5"><div><h3 class="font-bold text-sm text-white">${item.name}</h3><p class="text-[11px] text-zinc-400">${item.desc}</p></div><span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border shrink-0 ${badgeClass}">${statusText}</span></div><div class="w-full h-2 bg-zinc-950 rounded-full overflow-hidden my-2.5 border border-zinc-800/80"><div class="h-full ${barClass} transition-all duration-300" style="width:${pct}%"></div></div><div class="flex items-center justify-between text-[11px] text-zinc-400"><div><span>Lần cuối: <b class="text-zinc-200">${Number(item.lastOdo).toLocaleString("vi-VN")} km</b></span> • <span>Chu kỳ: ${Number(interval).toLocaleString("vi-VN")} km</span>${item.note ? `<div class="text-zinc-500 mt-0.5">Ghi chú: ${item.note}</div>` : ""}</div><button onclick="openServiceModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-emerald-600 hover:text-white text-zinc-200 font-semibold transition shrink-0">Đã làm</button></div></div>`);
+        itemsHtml.push(`
+          <div class="rounded-2xl bg-zinc-900 border ${status === 'overdue' ? 'border-red-500/50' : status === 'soon' ? 'border-amber-500/40' : 'border-zinc-800'} p-3.5 transition">
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <div>
+                <h3 class="font-bold text-sm text-white">${item.name}</h3>
+                <p class="text-[11px] text-zinc-400">${item.desc}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border shrink-0 ${badgeClass}">${statusText}</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-950 rounded-full overflow-hidden my-2.5 border border-zinc-800/80">
+              <div class="h-full ${barClass} transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+              <div class="min-w-0">
+                <span>Lần cuối: <b class="text-zinc-200">${Number(item.lastOdo).toLocaleString("vi-VN")} km</b></span> • <span>Chu kỳ: ${Number(interval).toLocaleString("vi-VN")} km</span>
+                ${item.note ? `<div class="text-zinc-500 mt-0.5 truncate">Ghi chú: ${item.note}</div>` : ""}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openInfoModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-700 text-amber-400 font-semibold transition">Lý do & Giá</button>
+                <button onclick="openServiceModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-emerald-600 hover:text-white text-zinc-200 font-semibold transition">Đã làm</button>
+              </div>
+            </div>
+          </div>
+        `);
       });
 
       document.getElementById("countOverdue").textContent = overdue; document.getElementById("countSoon").textContent = soon; document.getElementById("countGood").textContent = good;
       const banner = document.getElementById("alertBanner");
       if (overdueItems.length > 0 || soonItems.length > 0) {
         banner.classList.remove("hidden"); const isRed = overdueItems.length > 0;
-        banner.className = `rounded-2xl border p-3.5 text-xs space-y-1.5 ${isRed ? 'bg-red-950/35 border-red-500/40 text-red-200' : 'bg-amber-950/35 border-amber-500/40 text-amber-200'}`;
-        banner.innerHTML = `<div class="font-bold">${isRed ? '🚨 Cần đi bảo dưỡng ngay:' : '⏰ Nhắc sớm để anh sắp xếp:'}</div>` + overdueItems.map(i => `<div>• <b>${i.name}</b> — quá hạn ${Math.abs(i.remainKm).toLocaleString("vi-VN")} km</div>`).join("") + soonItems.map(i => `<div>• <b>${i.name}</b> — còn ${i.remainKm.toLocaleString("vi-VN")} km nữa</div>`).join("");
+        banner.className = `rounded-2xl border p-3.5 text-xs space-y-2 ${isRed ? 'bg-red-950/35 border-red-500/40 text-red-200' : 'bg-amber-950/35 border-amber-500/40 text-amber-200'}`;
+        const renderAlertRow = (i, isOver) => `
+          <div class="flex items-center justify-between gap-2 bg-black/25 rounded-xl px-2.5 py-2">
+            <div>• <b>${i.name}</b> — ${isOver ? 'quá hạn ' + Math.abs(i.remainKm).toLocaleString("vi-VN") + ' km' : 'còn ' + i.remainKm.toLocaleString("vi-VN") + ' km'}</div>
+            <button onclick="openInfoModal('${i.id}')" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold shrink-0">Xem giá</button>
+          </div>`;
+        banner.innerHTML = `<div class="font-bold">${isRed ? '🚨 Cần đi bảo dưỡng ngay:' : '⏰ Nhắc sớm để chuẩn bị thời gian & chi phí:'}</div>`
+          + overdueItems.map(i => renderAlertRow(i, true)).join("")
+          + soonItems.map(i => renderAlertRow(i, false)).join("");
       } else banner.classList.add("hidden");
       if (triggerNotify) pushAlertNotification(overdueItems, soonItems);
 
