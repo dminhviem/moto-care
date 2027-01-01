@@ -1031,7 +1031,7 @@
       }
       const matches = window.DIAG_DB.filter(d => d.keys.some(k => q.includes(k)));
       if (!matches.length) {
-        box.innerHTML = '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-xs text-zinc-300 space-y-2"><div class="font-bold text-amber-400">Chưa khớp chính xác từ khóa này</div><p>Bạn thử gõ ngắn hơn như: <b>rung đầu, hụt ga, khó đề, hú láp, thắng kêu, nóng máy, xì hơi, sên kêu</b>.</p><button onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(\'nguyên nhân xe máy \'+\'\'), \'_blank\')" class="w-full py-2 rounded-xl bg-sky-600 text-white font-bold">🔍 Tìm nhanh trên Google</button></div>';
+        box.innerHTML = '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-xs text-zinc-300 space-y-2"><div class="font-bold text-amber-400">Chưa khớp chính xác từ khóa này</div><p>Bạn thử gõ ngắn hơn như: <b>rung đầu, hụt ga, khó đề, hú láp, thắng kêu, nóng máy, xì hơi, sên kêu</b>.</p><button onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(\'nguyên nhân xe máy \'+q), \'_blank\')" class="w-full py-2 rounded-xl bg-sky-600 text-white font-bold">🔍 Tìm nhanh trên Google</button></div>';
         return;
       }
       box.innerHTML = matches.map(m => {
