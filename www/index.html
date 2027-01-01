@@ -927,5 +927,23 @@
       document.getElementById('tab-specs').className = tab === 'specs' ? onCls : offCls;
     };
   </script>
+<script>
+    window.switchTab = function(tab) {
+      const m = document.getElementById('view-maintenance');
+      const d = document.getElementById('view-diag');
+      const s = document.getElementById('view-specs');
+      if (m) m.classList.toggle('hidden', tab !== 'maintenance');
+      if (d) d.classList.toggle('hidden', tab !== 'diag');
+      if (s) s.classList.toggle('hidden', tab !== 'specs');
+      const onCls = 'flex-1 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition';
+      const offCls = 'flex-1 py-2 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800 transition';
+      const tm = document.getElementById('tab-maintenance');
+      const td = document.getElementById('tab-diag');
+      const ts = document.getElementById('tab-specs');
+      if (tm) tm.className = tab === 'maintenance' ? onCls : offCls;
+      if (td) td.className = tab === 'diag' ? onCls : offCls;
+      if (ts) ts.className = tab === 'specs' ? onCls : offCls;
+    };
+</script>
 </body>
 </html>
