@@ -1164,5 +1164,208 @@
     })();
   </script>
 
+
+  <script>
+    (function() {
+      // 1. Hàm bỏ dấu tiếng Việt để gõ không dấu vẫn bắt trúng bệnh
+      function normalizeVN(str) {
+        return (str || '').toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd').replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ').trim();
+      }
+
+      // 2. Mở rộng thêm 6 nhóm bệnh chuyên sâu (nối vào DIAG_DB, không làm mất bệnh cũ)
+      const extraDiseasesV13 = [
+        {
+          keys: ['fi', 'den vang', 'chop den', 'ma loi', 'mil', 'cam bien', 'ckp', 'tps', 'ecm', 'ecu'],
+          title: 'Đèn vàng FI sáng hoặc chớp mã lỗi (Hệ thống phun xăng điện tử)',
+          level: 'Cần máy đọc lỗi', levelColor: 'red',
+          cause: 'Lỗi cảm biến (CKP, TPS, nhiệt độ, oxy), đứt/lỏng giắc điện hoặc kim phun/họng ga quá bẩn.',
+          diy: 'Đếm số nhịp chớp của đèn vàng FI (chớp dài = 10, chớp ngắn = 1). Kiểm tra bình ắc-quy có yếu không và các giắc điện dưới cốp có lỏng không.',
+          shop: 'Vào tiệm có máy đọc lỗi (MotScan/SmartTool) để đọc đúng mã lỗi trước khi thay phụ tùng. Không tự ý thay ECM hay bộ cảm biến đắt tiền nếu chưa có mã lỗi cụ thể.'
+        },
+        {
+          keys: ['chen co', 'co lai', 'nang lai', 'sup o ga', 'cup', 'dao tay lai', 'lac dau', 'tay lai'],
+          title: 'Tay lái bị sượng / Kêu "cụp cụp" khi qua ổ gà / Nặng lái',
+          level: 'Nên đi kiểm tra (An toàn)', levelColor: 'amber',
+          cause: 'Lỏng hoặc mòn/rỗ bi chén cổ (bát phốt), hoặc lốp trước non hơi.',
+          diy: 'Kiểm tra áp suất lốp trước đầu tiên (chuẩn ~2.0 kg/cm²). Dựng chống đứng, nhờ người đè đuôi xe cho bánh trước hở đất rồi xoay nhẹ tay lái xem có bị khựng ở vị trí chính giữa không.',
+          shop: 'Nếu chỉ lỏng: yêu cầu "xiết lại chén cổ" (30k–60k). Nếu bị khựng/rỗ bi: thay bộ chén cổ bi đũa/zin mới (220k–380k).'
+        },
+        {
+          keys: ['phuoc', 'giam xoc', 'xi dau', 'xi nhot phuoc', 'soc', 'cung', 'em', 'keu phuoc'],
+          title: 'Phuộc nhún xì nhớt / Chạy qua gờ giảm tốc bị cụng cứng',
+          level: 'Nên đi kiểm tra', levelColor: 'amber',
+          cause: 'Rách phốt chắn bụi/phốt nhớt phuộc trước do cát bám ti phuộc, hoặc phuộc sau đã yếu lò xo/xì ty.',
+          diy: 'Nhìn quanh ti phuộc (ống inox bóng) xem có vệt nhớt ướt dính bụi không. Lau sạch cát bụi bám ti phuộc sau khi đi mưa.',
+          shop: 'Phuộc trước chỉ cần "phục hồi phuộc / thay phốt + châm nhớt phuộc" (180k–300k), không cần thay cả cặp phuộc mới nếu ti chưa xước.'
+        },
+        {
+          keys: ['sac', 'het binh nhanh', 'tuot binh', 'ac quy moi', 'den mo', 'mo den'],
+          title: 'Mới thay bình vẫn nhanh hết điện / Đèn yếu dần',
+          level: 'Cần kiểm tra hệ thống điện', levelColor: 'red',
+          cause: 'Hỏng cục sạc (tiết chế chỉnh lưu), cuộn lửa yếu hoặc xe bị rò điện (thường do gắn thêm đồ chơi, chống trộm ngoài).',
+          diy: 'Nhớ kiểm tra xem đã tắt núm khóa Smartkey về vị trí O hoàn toàn chưa, hoặc có gắn thiết bị định vị/đèn trợ sáng nào câu trực tiếp từ bình không.',
+          shop: 'Nhờ thợ đo dòng sạc khi nổ máy và kéo nhẹ ga (chuẩn phải đạt khoảng 13.5V – 14.5V). Nếu thấp hơn hoặc vọt > 15V là do hư sạc/cuộn lửa.'
+        },
+        {
+          keys: ['co', 'den', 'go may', 'may xao', 'tieng go', 'keu may', 'lach cach may', 'het nhot'],
+          title: 'Động cơ kêu "cạch cạch" / Máy xào bất thường',
+          level: 'Dừng kiểm tra nhớt ngay!', levelColor: 'red',
+          cause: 'Cạn nhớt máy (nguy hiểm nhất), chùng sên cam (tăng cam yếu), hở xupap (cò) hoặc lúp-pê/dên.',
+          diy: 'Tắt máy chờ 5 phút, dựng chống đứng rồi rút que thăm nhớt xem còn đúng vạch không. Tuyệt đối không ép ga cao khi máy đang gõ mạnh.',
+          shop: 'Nếu cạn nhớt: châm/thay nhớt mới ngay rồi nghe lại. Nếu nhớt đủ mà vẫn kêu: yêu cầu kiểm tra tăng cam (150k–250k) & chỉnh cò trước khi nghĩ tới làm máy lớn.'
+        },
+        {
+          keys: ['smartkey', 'fob', 'remote', 'khong nhan chia', 'pin remote', 'nut de', 'bam de'],
+          title: 'Smartkey không nhận chìa / Nút đề bấm lúc ăn lúc không',
+          level: 'Tự kiểm tra được', levelColor: 'sky',
+          cause: 'Yếu pin remote FOB, nhiễu sóng gần trạm phát sóng/cột điện cao thế, hoặc oxy hóa công tắc nút đề/công tắc phanh.',
+          diy: '1) Bấm nút trên remote xem đèn đỏ còn sáng mạnh không (pin CR2032 dùng ~1–2 năm là yếu, tự mua thay 15k–25k). 2) Nếu bị nhiễu sóng, dắt xe ra xa 10–15m. 3) Bóp thử phanh kia xem đèn hậu có sáng không (nếu không sáng là do công tắc phanh bị bẩn).',
+          shop: 'Thay công tắc phanh/nút đề bị oxy hóa chỉ 50k–100k.'
+        }
+      ];
+
+      if (Array.isArray(window.DIAG_DB)) {
+        const existingTitles = new Set(window.DIAG_DB.map(x => x.title));
+        extraDiseasesV13.forEach(item => {
+          if (!existingTitles.has(item.title)) window.DIAG_DB.push(item);
+        });
+      }
+
+      // 3. Nâng cấp runDiagnosis hỗ trợ gõ CÓ DẤU & KHÔNG DẤU + Lọc theo dòng xe
+      window.runDiagnosis = function() {
+        const inp = document.getElementById('diagInput');
+        const box = document.getElementById('diagResult');
+        if (!box) return;
+        const rawQ = ((inp && inp.value) || '').trim();
+        if (!rawQ) {
+          box.innerHTML = '<div class="text-center py-6 text-xs text-zinc-500">Bạn hãy gõ triệu chứng (có dấu hoặc không dấu) hoặc bấm chọn nhanh ở trên nhé!</div>';
+          return;
+        }
+        const qNorm = normalizeVN(rawQ);
+        const bike = (typeof getActiveVehicle === 'function') ? getActiveVehicle() : { name: 'Honda Air Blade 125 (2018)' };
+        const n = (bike.name || '').toLowerCase();
+        const isGeared = /(wave|sirius|future|jupiter|exciter|winner|raider|satria|sonic|blade|dream|axelo|pg-1|cub)/.test(n);
+        const isAirScooter = /(vision|janus|grande|latte|freego|scoopy|icon|beat|genio)/.test(n);
+        const hasCoolant = isGeared ? /(exciter|winner|raider|satria|sonic)/.test(n) : !isAirScooter;
+        const label = isGeared
+          ? (hasCoolant ? 'Xe số / Côn tay (làm mát dung dịch)' : 'Xe số (làm mát gió)')
+          : (hasCoolant ? 'Xe tay ga (làm mát dung dịch)' : 'Xe tay ga (làm mát gió - không két nước)');
+
+        const scored = (window.DIAG_DB || [])
+          .filter(d => {
+            const t = (d.title || '').toLowerCase();
+            if (isGeared && (t.includes('rung đầu') || t.includes('hú') || t.includes('láp'))) return false;
+            if (!isGeared && t.includes('sên kêu')) return false;
+            if (!hasCoolant && (t.includes('nước làm mát') || t.includes('báo nhiệt') || t.includes('quá nóng'))) return false;
+            return true;
+          })
+          .map(d => {
+            let score = 0;
+            d.keys.forEach(k => {
+              const kNorm = normalizeVN(k);
+              if (kNorm && qNorm.includes(kNorm)) score += kNorm.length + 1;
+            });
+            return { d, score };
+          })
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .map(x => x.d);
+
+        const headerInfo = '<div class="rounded-xl bg-sky-950/35 border border-sky-500/35 px-3 py-2 text-[11px] text-sky-300">'
+          + '🏍️ Đang chẩn đoán theo xe: <b class="text-white">' + bike.name + '</b> • ' + label
+          + '</div>';
+
+        if (!scored.length) {
+          box.innerHTML = headerInfo
+            + '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-xs text-zinc-300 space-y-2">'
+            + '<div class="font-bold text-amber-400">Chưa khớp chính xác bệnh này</div>'
+            + '<p>Gợi ý từ khóa: <b>rung dau, hut ga, kho de, hu lap, den fi, chen co, phuoc, het binh, nong tat may, xi hoi</b>.</p>'
+            + '<button onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(' + JSON.stringify(bike.name + ' ') + ' + ' + JSON.stringify(rawQ) + '), \'_blank\')" class="w-full py-2 rounded-xl bg-sky-600 text-white font-bold">🔍 Tìm đúng bệnh xe này trên Google</button>'
+            + '</div>';
+          return;
+        }
+
+        box.innerHTML = headerInfo + scored.map(m => {
+          const badge = m.levelColor === 'red' ? 'bg-red-500/20 text-red-400 border-red-500/40' : m.levelColor === 'amber' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+          return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-2.5 text-xs leading-relaxed">'
+            + '<div class="flex items-start justify-between gap-2"><h3 class="font-extrabold text-sm text-white">' + m.title + '</h3><span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border shrink-0 ' + badge + '">' + m.level + '</span></div>'
+            + '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><b class="text-red-400">🔍 Nguyên nhân:</b> <span class="text-zinc-300">' + m.cause + '</span></div>'
+            + '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><b class="text-emerald-400">🛠 Tự kiểm tra / xử lý:</b> <span class="text-zinc-300">' + m.diy + '</span></div>'
+            + '<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/35 p-2.5"><b class="text-amber-300">💬 Nói với thợ & Giá chuẩn:</b> <span class="text-zinc-200">' + m.shop + '</span></div>'
+            + '</div>';
+        }).join('');
+      };
+
+      // 4. Sao lưu & Khôi phục toàn bộ dữ liệu localStorage (Backup/Restore JSON)
+      window.exportBackupData = function() {
+        try {
+          const dump = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            dump[k] = localStorage.getItem(k);
+          }
+          const blob = new Blob([JSON.stringify({ app: 'MotoCarePro', exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'motocare-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        } catch (e) {
+          alert('Không thể xuất file sao lưu: ' + e.message);
+        }
+      };
+
+      window.importBackupData = function(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const dump = parsed.data || parsed;
+            if (typeof dump !== 'object' || !dump) throw new Error('File không hợp lệ');
+            Object.keys(dump).forEach(k => localStorage.setItem(k, dump[k]));
+            alert('✅ Đã khôi phục dữ liệu thành công! App sẽ tự tải lại.');
+            location.reload();
+          } catch (err) {
+            alert('❌ File sao lưu bị lỗi hoặc không đúng định dạng MotoCare Pro.');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      };
+
+      // 5. Giữ màn hình/GPS không bị Android ngủ khi đang bấm Đo GPS (Screen Wake Lock)
+      let wakeLock = null;
+      async function toggleWakeLock(on) {
+        try {
+          if (on && 'wakeLock' in navigator && !wakeLock) {
+            wakeLock = await navigator.wakeLock.request('screen');
+          } else if (!on && wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+          }
+        } catch (e) {}
+      }
+      const _origToggleGps = window.toggleGpsTracking;
+      if (typeof _origToggleGps === 'function') {
+        window.toggleGpsTracking = function() {
+          _origToggleGps();
+          setTimeout(() => {
+            const btn = document.getElementById('gpsToggleBtn');
+            const active = btn && (btn.textContent.includes('Dừng') || btn.textContent.includes('Cộng'));
+            toggleWakeLock(active);
+          }, 200);
+        };
+      }
+    })();
+  </script>
+
 </body>
 </html>
