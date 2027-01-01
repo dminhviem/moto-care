@@ -945,5 +945,106 @@
       if (ts) ts.className = tab === 'specs' ? onCls : offCls;
     };
 </script>
+
+  <script>
+    window.DIAG_DB = [
+      {
+        keys: ['rung', 'giật', 'gào', 'ì', 'nồi', 'curoa'],
+        title: 'Rung đầu / Giật cục khi lên ga (20-30 km/h)',
+        level: 'Nên đi kiểm tra', levelColor: 'amber',
+        cause: 'Bụi bố ba càng bám dày trong chuông nồi (CVT), bố ba càng bị chai mặt hoặc bi nồi mòn vẹt.',
+        diy: 'Tạm thời vặn ga dứt khoát hơn (đừng rà ga ở 15-20km/h). Không tự mở lốc nồi nếu không có súng bắn ốc.',
+        shop: 'Chỉ yêu cầu "vệ sinh sạch bộ nồi, chà nhám nhẹ bố ba càng". Giá hợp lý: 80.000đ – 150.000đ. Không cần thay cả cụm nồi mới nếu bố còn dày.'
+      },
+      {
+        keys: ['hụt ga', 'khựng', 'hao xăng', 'tốn xăng', 'khói đen', 'chết máy'],
+        title: 'Hụt ga đầu / Hao xăng bất thường',
+        level: 'Nên đi kiểm tra', levelColor: 'amber',
+        cause: 'Lọc gió nghẹt bụi, bugi yếu/mòn cực hoặc kim phun xăng Fi đóng cặn.',
+        diy: 'Kiểm tra áp suất lốp (lốp mềm cực kỳ hao xăng). Tháo lọc gió xem có đen kịt không (nếu đen là thay, tuyệt đối không xịt hơi).',
+        shop: 'Thay lọc gió (90k–150k) và kiểm tra bugi (70k–110k) trước. Chỉ súc kim phun (120k–200k) nếu thay lọc gió/bugi vẫn còn hụt.'
+      },
+      {
+        keys: ['khó đề', 'không đề', 'không nổ', 'đề yếu', 'hết bình', 'ắc quy', 'im re', 'smartkey'],
+        title: 'Khó đề / Bấm đề không nổ máy',
+        level: 'Khẩn cấp vừa', levelColor: 'red',
+        cause: 'Yếu/chết bình ắc-quy, bugi ướt/hỏng, hết xăng hoặc quên gạt chân chống nghiêng (xe tay ga).',
+        diy: '1) Kiểm tra chân chống nghiêng đã gạt lên chưa & bóp mạnh phanh trái khi đề. 2) Bật khóa xem đèn pha/còi có yếu không: nếu yếu là do hết bình (có thể nhờ câu bình). 3) Bật tắt công tắc Smartkey vài lần.',
+        shop: 'Nếu đo bình dưới 11.8V thì thay bình mới (GS/Globe/Yuasa): 280.000đ – 420.000đ (trừ lại bình cũ 20k–30k).'
+      },
+      {
+        keys: ['hú', 'láp', 'o o', 'bánh sau'],
+        title: 'Tiếng hú "o o" phát ra từ bánh sau',
+        level: 'Nên đi kiểm tra sớm', levelColor: 'amber',
+        cause: 'Hết nhớt láp (hộp số), nhớt láp bị vô nước do lội ngập, hoặc mòn bạc đạn/bánh răng láp.',
+        diy: 'Dựng chống đứng, quay thử bánh sau xem có nặng/sượng hay kêu lạo xạo không.',
+        shop: 'Thay thử 1 tuýp nhớt láp mới (40k–75k) trước. Nếu vẫn hú khi chạy nhanh thì kiểm tra bạc đạn láp trước khi nghĩ tới thay cả bộ nhông láp (1.2–2 triệu).'
+      },
+      {
+        keys: ['thắng', 'phanh', 'kêu', 'rít', 'bó', 'mòn'],
+        title: 'Thắng kêu rít / Ăn kém / Bó bánh',
+        level: 'Cần xử lý sớm (An toàn)', levelColor: 'red',
+        cause: 'Bố thắng đã mòn gần tới đế sắt, cát bụi kẹt trong má phanh đĩa hoặc đĩa phanh bị gỉ.',
+        diy: 'Xịt nước rửa sạch vùng heo dầu và đĩa phanh sau khi đi mưa/đường cát. Nhìn khe hở má phanh xem còn thịt không.',
+        shop: 'Thay bố thắng trước (120k–220k) / bố sau (110k–160k). Đừng cố chạy kẻo cạ sắt xước nát đĩa thắng.'
+      },
+      {
+        keys: ['nóng', 'nhiệt', 'két nước', 'nước làm mát', 'đèn đỏ'],
+        title: 'Xe quá nóng / Sáng đèn báo nhiệt',
+        level: 'Dừng xe ngay!', levelColor: 'red',
+        cause: 'Cạn nước làm mát, két nước bám kín bùn đất không tản nhiệt được hoặc kẹt quạt/van hằng nhiệt.',
+        diy: 'Dừng xe tắt máy cho nguội hẳn (TUYỆT ĐỐI không mở nắp két nước chính khi còn nóng). Soi mực nước bình phụ xem có dưới vạch Lower không.',
+        shop: 'Châm thêm nước làm mát chuyên dụng (50k–90k) hoặc súc rửa thay mới (130k–180k). Tuyệt đối không châm nước lã.'
+      },
+      {
+        keys: ['xì hơi', 'mềm', 'lốp', 'vỏ', 'đảo bánh', 'cán đinh'],
+        title: 'Lốp nhanh mềm / Xe đi bị đảo bánh',
+        level: 'Tự kiểm tra được', levelColor: 'sky',
+        cause: 'Cán đinh nhỏ, xì chân van cao su hoặc mép vành bị oxy hóa đóng cặn.',
+        diy: 'Bôi nước xà phòng lên mặt lốp và chân van xem có sủi bọt không. Luôn bơm đúng áp suất (Trước 2.0 / Sau 2.25 kg/cm²).',
+        shop: 'Vá lụi/vá trong nấm: 25k–50k. Nếu xì chân van chỉ thay van cao su (20k–30k), không cần nghe dụ thay cả lốp nếu gai còn dày.'
+      },
+      {
+        keys: ['sên', 'xích', 'nhông', 'dĩa', 'chùng', 'lách cách'],
+        title: 'Sên kêu xào xạc / Lách cách (Xe số & Côn tay)',
+        level: 'Tự xử lý tại nhà', levelColor: 'sky',
+        cause: 'Sên khô dầu, bám cát bụi hoặc bị giãn chùng quá mức.',
+        diy: 'Dựng chống đứng, vệ sinh sạch sên bằng dầu hôi/chai rửa chuyên dụng rồi xịt dưỡng sên (đừng dùng nhớt thải). Nếu độ chùng > 3cm thì tăng sên.',
+        shop: 'Tăng sên tại tiệm chỉ 10k–20k. Nếu răng nhông dĩa nhọn hoắt thì thay cả bộ NSD (320k–550k).'
+      }
+    ];
+
+    window.quickDiag = function(text) {
+      const inp = document.getElementById('diagInput');
+      if (inp) inp.value = text;
+      window.runDiagnosis();
+    };
+
+    window.runDiagnosis = function() {
+      const inp = document.getElementById('diagInput');
+      const box = document.getElementById('diagResult');
+      if (!box) return;
+      const q = ((inp && inp.value) || '').toLowerCase().trim();
+      if (!q) {
+        box.innerHTML = '<div class="text-center py-6 text-xs text-zinc-500">Bạn hãy gõ triệu chứng hoặc bấm chọn nhanh ở trên nhé!</div>';
+        return;
+      }
+      const matches = window.DIAG_DB.filter(d => d.keys.some(k => q.includes(k)));
+      if (!matches.length) {
+        box.innerHTML = '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-xs text-zinc-300 space-y-2"><div class="font-bold text-amber-400">Chưa khớp chính xác từ khóa này</div><p>Bạn thử gõ ngắn hơn như: <b>rung đầu, hụt ga, khó đề, hú láp, thắng kêu, nóng máy, xì hơi, sên kêu</b>.</p><button onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(\'nguyên nhân xe máy \'+\'\'), \'_blank\')" class="w-full py-2 rounded-xl bg-sky-600 text-white font-bold">🔍 Tìm nhanh trên Google</button></div>';
+        return;
+      }
+      box.innerHTML = matches.map(m => {
+        const badge = m.levelColor === 'red' ? 'bg-red-500/20 text-red-400 border-red-500/40' : m.levelColor === 'amber' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        return '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-2.5 text-xs leading-relaxed">'
+          + '<div class="flex items-start justify-between gap-2"><h3 class="font-extrabold text-sm text-white">' + m.title + '</h3><span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border shrink-0 ' + badge + '">' + m.level + '</span></div>'
+          + '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><b class="text-red-400">🔍 Nguyên nhân:</b> <span class="text-zinc-300">' + m.cause + '</span></div>'
+          + '<div class="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5"><b class="text-emerald-400">🛠 Tự kiểm tra / xử lý:</b> <span class="text-zinc-300">' + m.diy + '</span></div>'
+          + '<div class="rounded-xl bg-emerald-950/25 border border-emerald-500/35 p-2.5"><b class="text-amber-300">💬 Nói với thợ & Giá chuẩn:</b> <span class="text-zinc-200">' + m.shop + '</span></div>'
+          + '</div>';
+      }).join('');
+    };
+  </script>
+
 </body>
 </html>
