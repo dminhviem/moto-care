@@ -949,6 +949,15 @@
   <script>
     window.DIAG_DB = [
       {
+        keys: ['tắt máy', 'nguội', 'chết máy khi nóng', 'nóng tắt', 'nóng tự tắt', 'bơm xăng', 'mobin', 'xupap'],
+        title: 'Chạy nóng tự tắt máy, để nguội đề lại được',
+        level: 'Cần kiểm tra kỹ thuật', levelColor: 'red',
+        cause: 'Thường do mô-tơ/lõi bơm xăng yếu khi tăng nhiệt, bugi - mobin sườn hoặc cảm biến (CKP, TPS) chập chờn khi nóng, hoặc hở xupap / thiếu nhớt làm tụt hơi.',
+        diy: '1) Dừng xe nơi an toàn chờ nguội hẳn. 2) Kiểm tra que thăm nhớt (xe cạn nhớt cực nhanh nóng và tắt máy) và xem lọc gió có quá bẩn không.',
+        shop: 'Yêu cầu thợ đo áp suất bơm xăng lúc nóng, kiểm tra lửa bugi/mobin sườn và khe hở xupap trước khi thay phụ tùng đắt tiền. (Lưu ý: Xe làm mát gió như Vision không có két nước!).'
+      },
+      
+      {
         keys: ['rung', 'giật', 'gào', 'ì', 'nồi', 'curoa'],
         title: 'Rung đầu / Giật cục khi lên ga (20-30 km/h)',
         level: 'Nên đi kiểm tra', levelColor: 'amber',
@@ -1029,7 +1038,7 @@
         box.innerHTML = '<div class="text-center py-6 text-xs text-zinc-500">Bạn hãy gõ triệu chứng hoặc bấm chọn nhanh ở trên nhé!</div>';
         return;
       }
-      const matches = window.DIAG_DB.filter(d => d.keys.some(k => q.includes(k)));
+      const matches = window.DIAG_DB.map(d => ({ d, score: d.keys.reduce((s, k) => s + (q.includes(k) ? k.length : 0), 0) })).filter(x => x.score > 0).sort((a, b) => b.score - a.score).map(x => x.d);
       if (!matches.length) {
         box.innerHTML = '<div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-xs text-zinc-300 space-y-2"><div class="font-bold text-amber-400">Chưa khớp chính xác từ khóa này</div><p>Bạn thử gõ ngắn hơn như: <b>rung đầu, hụt ga, khó đề, hú láp, thắng kêu, nóng máy, xì hơi, sên kêu</b>.</p><button onclick="window.open(\'https://www.google.com/search?q=\'+encodeURIComponent(\'nguyên nhân xe máy \'+q), \'_blank\')" class="w-full py-2 rounded-xl bg-sky-600 text-white font-bold">🔍 Tìm nhanh trên Google</button></div>';
         return;
