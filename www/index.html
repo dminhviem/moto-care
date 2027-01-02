@@ -120,6 +120,7 @@
     </div>
     <div class="hdr-actions">
       <button class="icon-btn" onclick="openHistoryModal()" title="Lịch sử sửa xe">🧾</button>
+      <button class="icon-btn" onclick="openNotifModal()" title="Nhắc lịch bảo dưỡng">🔔</button>
       <button class="pill-btn" onclick="openVehicleModal()">Đổi xe ▾</button>
     </div>
   </header>
@@ -531,6 +532,7 @@
       if (doneOdo > b.odo) b.odo = doneOdo;
       if (!b.history) b.history = [];
       b.history.unshift({ date: new Date().toLocaleDateString('vi-VN'), name: ITEM_TEMPLATES[activeSvcId].name, odo: doneOdo, cost, note });
+      scheduleItemNotif(b.name, activeSvcId, ITEM_TEMPLATES[activeSvcId].name);
       saveState(); closeModal('serviceModal'); renderAll();
     }
     function openInfo(id) { activeInfoId = id; const tpl = ITEM_TEMPLATES[id]; document.getElementById('infoTitle').textContent = tpl.name; document.getElementById('infoReason').textContent = tpl.reason; document.getElementById('infoPrice').textContent = tpl.price; openModal('infoModal'); }
@@ -643,6 +645,73 @@
       } catch (e) { alert('❌ Mã sao lưu không hợp lệ!'); }
     }
   
+    
+    // ======== 12. THÔNG BÁO NHẮC LỊCH (@capacitor/local-notifications) ========
+    const MONTH_LIMITS = {
+      wash: 1, oil: 6, gear_oil: 12, cvt_clean: 12, chain_lube: 1,
+      air_filter: 18, spark_plug: 12, belt: 24, sprocket: 24,
+      brake_pads: 12, coolant: 24, injector: 18, brake_fluid: 24, valve: 24, battery: 24
+    };
+
+    function getLocalNotif() {
+      return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
+        ? window.Capacitor.Plugins.LocalNotifications
+        : null;
+    }
+
+    async function scheduleItemNotif(bikeName, itemId, itemName) {
+      const LN = getLocalNotif();
+      if (!LN) return;
+      try {
+        const perm = await LN.requestPermissions();
+        if (perm.display !== 'granted') return;
+        const months = MONTH_LIMITS[itemId] || 6;
+        const at = new Date();
+        at.setMonth(at.getMonth() + months);
+        at.setHours(8, 30, 0, 0);
+        // ID số nguyên duy nhất theo xe + hạng mục
+        const idNum = Math.abs((bikeName + '_' + itemId).split('').reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0)) % 2000000000;
+        await LN.schedule({
+          notifications: [{
+            id: idNum,
+            title: 'MotoCare Pro: Đến hạn ' + itemName,
+            body: 'Xe ' + bikeName + ' đã đủ ' + months + ' tháng từ lần làm gần nhất. Bạn nhớ kiểm tra nhé!',
+            schedule: { at }
+          }]
+        });
+      } catch (e) {}
+    }
+
+    async function openNotifModal() {
+      const LN = getLocalNotif();
+      if (!LN) {
+        alert('Tính năng thông báo hoạt động trong app APK (đã cài trên điện thoại). Khi mở bằng trình duyệt web sẽ không có thông báo đẩy.');
+        return;
+      }
+      try {
+        const perm = await LN.requestPermissions();
+        if (perm.display !== 'granted') {
+          alert('Bạn chưa cấp quyền Thông báo cho MotoCare Pro. Hãy vào Cài đặt > Ứng dụng > MotoCare Pro > Thông báo để bật nhé.');
+          return;
+        }
+        const pending = await LN.getPending();
+        const count = (pending && pending.notifications) ? pending.notifications.length : 0;
+        const testNow = confirm('🔔 Đang bật nhắc lịch tự động!\n• Số lịch nhắc đang chờ: ' + count + '\n\nBấm OK để gửi thử 1 thông báo test sau 3 giây.');
+        if (testNow) {
+          await LN.schedule({
+            notifications: [{
+              id: 999999,
+              title: 'MotoCare Pro — Nhắc lịch hoạt động!',
+              body: 'Từ giờ mỗi khi bạn bấm "Đã làm", app sẽ tự hẹn giờ nhắc theo tháng.',
+              schedule: { at: new Date(Date.now() + 3000) }
+            }]
+          });
+        }
+      } catch (e) {
+        alert('Lỗi thông báo: ' + e.message);
+      }
+    }
+
     renderAll();
   </script>
 </body>
