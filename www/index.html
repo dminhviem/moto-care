@@ -777,7 +777,9 @@
         return;
       }
 
-      // Bắt đầu đo nền
+      // Bắt đầu đo nền (xin quyền thông báo trước trên Android 13+)
+      const LN = getLocalNotif();
+      if (LN) { try { await LN.requestPermissions(); } catch (e) {} }
       showGpsMsg('');
       st.textContent = 'Đang bật GPS nền...';
       btn.textContent = '■ Dừng & Cộng vào ODO';
@@ -795,7 +797,7 @@
           function callback(loc, err) {
             if (err) {
               if (err.code === 'NOT_AUTHORIZED') {
-                showGpsMsg('Vui lòng cấp quyền Vị trí "Cho phép mọi lúc" trong Cài đặt.');
+                showGpsMsg('Vui lòng cấp quyền Vị trí "Cho phép khi dùng ứng dụng" trong Cài đặt.');
               }
               return;
             }
