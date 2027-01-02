@@ -121,6 +121,7 @@
     <div class="hdr-actions">
       <button class="icon-btn" onclick="openHistoryModal()" title="Lịch sử sửa xe">🧾</button>
       <button class="icon-btn" onclick="openNotifModal()" title="Nhắc lịch bảo dưỡng">🔔</button>
+      <button class="icon-btn" onclick="openGuideModal()" title="Hướng dẫn sử dụng">❓</button>
       <button class="pill-btn" onclick="openVehicleModal()">Đổi xe ▾</button>
     </div>
   </header>
@@ -504,6 +505,7 @@
     function switchTab(t) { ['maint','diag','specs'].forEach(k => { document.getElementById('view-' + k).classList.toggle('hidden', k !== t); document.getElementById('tab-' + k).classList.toggle('active', k === t); }); }
     function setMode(m) { state.mode = m; saveState(); renderAll(); }
     function setFilter(f) { currentFilter = f; ['all','warn','good'].forEach(k => document.getElementById('flt-' + k).classList.toggle('active', k === f)); renderAll(); }
+    function openGuideModal() { openModal('guideModal'); }
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
@@ -813,5 +815,23 @@
 
     renderAll();
   </script>
+
+  <div id="guideModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <div class="label-xs c-sky">Cẩm nang sử dụng</div>
+          <h3 style="font-size:15px;font-weight:800">Hướng dẫn MotoCare Pro</h3>
+        </div>
+        <button class="icon-btn" onclick="closeModal('guideModal')">✕</button>
+      </div>
+      <div class="diag-box"><b>1. Quản lý xe & ODO</b><br/><span style="color:var(--muted)">Bấm <b>Đổi xe ▾</b> để chọn/thêm/xóa xe. Khi thêm xe mới, nếu không nhớ lịch sử cũ thì tích chọn "Không nhớ" để app nhắc kiểm tra. Bấm <b>Nhập tay</b> để cập nhật số km trên đồng hồ.</span></div>
+      <div class="diag-box"><b>2. Đo km tự động bằng GPS nền</b><br/><span style="color:var(--muted)">Bấm <b>Bắt đầu chạy xe</b> → chọn quyền Vị trí <i>"Cho phép khi dùng ứng dụng"</i>. Khi chạy có thể bấm Home hoặc khóa màn hình (<b>không vuốt bỏ app</b> khỏi đa nhiệm). Tới nơi mở lại bấm <b>Dừng & Cộng vào ODO</b>.</span></div>
+      <div class="diag-box"><b>3. Bảo dưỡng & Nhắc lịch theo tháng</b><br/><span style="color:var(--muted)">Chọn <b>Chuẩn Hãng</b> (đi phố bình thường) hoặc <b>Vận Hành Nặng</b> (kẹt xe, chở nặng, ngập nước). Mỗi khi làm xong bấm <b>Đã làm</b> để lưu chi phí và tự động hẹn giờ nhắc theo tháng (nút <b>🔔</b>).</span></div>
+      <div class="diag-box"><b>4. Bắt bệnh Offline & Sao lưu</b><br/><span style="color:var(--muted)">Vào tab <b>Bắt bệnh</b> gõ triệu chứng (có dấu hoặc không dấu đều được) để xem nguyên nhân và mẹo tránh bị vẽ bệnh. Vào nút <b>🧾</b> để xem tổng chi tiêu và <b>Sao lưu / Copy mã JSON</b> trước khi đổi máy.</span></div>
+      <button class="btn btn-dark" onclick="closeModal('guideModal')">Đã hiểu</button>
+    </div>
+  </div>
+
 </body>
 </html>
