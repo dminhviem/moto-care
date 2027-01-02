@@ -532,7 +532,7 @@
       if (doneOdo > b.odo) b.odo = doneOdo;
       if (!b.history) b.history = [];
       b.history.unshift({ date: new Date().toLocaleDateString('vi-VN'), name: ITEM_TEMPLATES[activeSvcId].name, odo: doneOdo, cost, note });
-      scheduleItemNotif(b.name, activeSvcId, ITEM_TEMPLATES[activeSvcId].name);
+      scheduleItemNotif(b.id, b.name, activeSvcId, ITEM_TEMPLATES[activeSvcId].name);
       saveState(); closeModal('serviceModal'); renderAll();
     }
     function openInfo(id) { activeInfoId = id; const tpl = ITEM_TEMPLATES[id]; document.getElementById('infoTitle').textContent = tpl.name; document.getElementById('infoReason').textContent = tpl.reason; document.getElementById('infoPrice').textContent = tpl.price; openModal('infoModal'); }
@@ -552,6 +552,7 @@
     function deleteVehicle(id) {
       if (state.vehicles.length <= 1) return alert('Phải giữ lại ít nhất 1 xe trong garage!');
       if (!confirm('Xóa xe này khỏi garage?')) return;
+      cancelVehicleNotifs(id);
       state.vehicles = state.vehicles.filter(v => v.id !== id);
       if (state.activeId === id) state.activeId = state.vehicles[0].id;
       saveState(); openVehicleModal(); renderAll();
@@ -659,7 +660,18 @@
         : null;
     }
 
-    async function scheduleItemNotif(bikeName, itemId, itemName) {
+    function makeNotifId(bikeId, itemId) {
+      return Math.abs((bikeId + '_' + itemId).split('').reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0)) % 2000000000;
+    }
+    async function cancelVehicleNotifs(bikeId) {
+      const LN = getLocalNotif();
+      if (!LN) return;
+      try {
+        const ids = Object.keys(ITEM_TEMPLATES).map(k => ({ id: makeNotifId(bikeId, k) }));
+        await LN.cancel({ notifications: ids });
+      } catch (e) {}
+    }
+    async function scheduleItemNotif(bikeId, bikeName, itemId, itemName) {
       const LN = getLocalNotif();
       if (!LN) return;
       try {
@@ -670,7 +682,7 @@
         at.setMonth(at.getMonth() + months);
         at.setHours(8, 30, 0, 0);
         // ID số nguyên duy nhất theo xe + hạng mục
-        const idNum = Math.abs((bikeName + '_' + itemId).split('').reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0)) % 2000000000;
+        const idNum = makeNotifId(bikeId, itemId);
         await LN.schedule({
           notifications: [{
             id: idNum,

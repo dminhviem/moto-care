@@ -2,5 +2,8 @@
   "appId": "com.dminhviem.motocare",
   "appName": "MotoCare Pro",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "android": {
+    "useLegacyBridge": true
+  }
 }
