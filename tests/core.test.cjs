@@ -32,3 +32,22 @@ test('V13 backup migrates without inventing dates, preserves real ODO and histor
 test('Invalid backup/schema, duplicate ids and corrupted vehicle reject',()=>{const v=mk();for(const x of ['{}','null','oops',JSON.stringify({app:'other',schema:14,data:state(v)}),JSON.stringify({app:'MotoCarePro',schema:14,data:{vehicles:[{id:'bad',odo:-1}]}}),JSON.stringify({app:'MotoCarePro',schema:14,data:state(v,v)})])assert.throws(()=>C.parseBackup(x));});
 test('Invalid data not treated as empty successful backup',()=>assert.throws(()=>C.parseBackup(JSON.stringify({app:'MotoCarePro',data:{motocare_garage_v5:'{"vehicles":null}'}}))));
 test('No external CDN or script; all HTML assets local',()=>{const fs=require('fs'),h=fs.readFileSync(require('path').join(__dirname,'../www/index.html'),'utf8');assert.ok(!/https?:\/\//.test(h));assert.ok(h.includes('style.css'));assert.ok(h.includes('core.js'));});
+
+test('browser GPS callback stays bound to the same trip across points',async()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ const vehicle=mk('yamaha_freego_latte',300),initial=state(vehicle);
+ const storage=new Map([['motocare_garage_v14',JSON.stringify(initial)]]),els=new Map(),listeners={};
+ let callback=null,clearId=null,watchId=0;
+ const document={getElementById:id=>{if(!els.has(id))els.set(id,{innerHTML:'',textContent:'',className:'',hidden:false,addEventListener(){}});return els.get(id)},querySelectorAll:()=>[],addEventListener:(event,fn)=>{listeners[event]=fn}};
+ const sandbox={document,navigator:{geolocation:{watchPosition(ok){callback=ok;return ++watchId},clearWatch(id){clearId=id}}},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout:()=>1,clearTimeout(){},console};
+ sandbox.window=sandbox;vm.createContext(sandbox);
+ for(const file of ['data.js','core.js','app.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../www',file),'utf8'),sandbox);
+ const invoke=async a=>{listeners.click({target:{closest:()=>({dataset:{action:a}})}});await new Promise(r=>setImmediate(r));};
+ await invoke('gps-start');assert.equal(typeof callback,'function');
+ const stale=callback,t=Date.now();callback(pos(10,t));callback(pos(10.001,t+10000));callback(pos(10.002,t+20000));
+ const pending=JSON.parse(storage.get('motocare_garage_v14')).pendingTrip;
+ assert.ok(pending.meters>220&&pending.meters<224,'three points must retain both segments');
+ await invoke('gps-stop');const result=JSON.parse(storage.get('motocare_garage_v14'));
+ assert.equal(clearId,1);assert.equal(result.pendingTrip,null);assert.equal(result.vehicles[0].odo,300.22);assert.equal(result.vehicles[0].trips.length,1);
+ await invoke('gps-start');stale(pos(11,t+30000));assert.equal(JSON.parse(storage.get('motocare_garage_v14')).pendingTrip.meters,0,'old callback cannot affect new trip');
+});

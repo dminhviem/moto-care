@@ -13,7 +13,7 @@ Nhánh `upgrade/v14` không thay đổi `main`. APK thử nghiệm dùng package
 - Nhắc ngày bằng Capacitor Local Notifications (Android cần cấp quyền; thử chức năng thực tế trên thiết bị).
 
 ## Kiểm thử
-`npm test` kiểm tra cú pháp và 27 ca hồi quy logic; `npm run test:browser` kiểm tra luồng tương tác Chromium với GPS mô phỏng. Quy trình GitHub test trước khi build APK. Không xem mô phỏng GPS là thử trên điện thoại thật.
+`npm test` kiểm tra cú pháp và 28 ca hồi quy logic; `npm run test:browser` kiểm tra luồng tương tác Chromium với GPS mô phỏng. Quy trình GitHub test trước khi build APK. Không xem mô phỏng GPS là thử trên điện thoại thật.
 
 Thông số, chu kỳ, giá tham khảo kế thừa V13 chưa xác minh theo từng đời xe. Điều chỉnh theo sổ bảo dưỡng đúng xe. Hướng dẫn chỉ sàng lọc; không xác nhận tình trạng an toàn của xe.
 

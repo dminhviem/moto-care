@@ -18,7 +18,7 @@ const server=createServer((req,res)=>{const p=path.join(root,req.url==='/'?'inde
  const until=async(pred,description,timeout=10000)=>{
    const end=Date.now()+timeout;
    while(Date.now()<end){if(await pred())return;await new Promise(r=>setTimeout(r,100));}
-   throw Error('Timed out: '+description);
+   throw Error('Timed out: '+description+'; message='+await page.locator('#message').innerText()+'; content='+ (await content()).slice(0,900));
  };
  try{
  await page.goto(base);await page.getByText('Thêm xe của mày').waitFor();await click('add-vehicle');
@@ -32,6 +32,7 @@ const server=createServer((req,res)=>{const p=path.join(root,req.url==='/'?'inde
  await page.locator('[data-tab=fuel]').click();await click('fuel-add');await s('odo',100);await s('liters',4);await s('cost',100000);await submit();await click('fuel-add');await s('odo',300);await s('liters',4);await s('cost',100000);await submit();assert.match(await content(),/50/);
  await page.locator('[data-tab=home]').click();await click('gps-start');await until(()=>page.evaluate(()=>typeof window.__gps==='function'),'GPS watch registered');
  await page.evaluate(()=>{let t=Date.now();window.__gps({timestamp:t,coords:{latitude:10,longitude:106,speed:10,accuracy:5}});window.__gps({timestamp:t+10000,coords:{latitude:10.001,longitude:106,speed:10,accuracy:5}})});
+ assert.match(await page.locator('#gpsMetrics').innerText(),/0,11 km/,'two valid GPS samples must accumulate distance before stop');
  await click('garage');await click('add-vehicle');assert.match(await page.locator('#message').innerText(),/hành trình GPS/);await click('close');await click('gps-stop');
  await until(async()=>(await content()).includes('300,11'),'ODO committed');assert.match(await content(),/300,11/);
  await page.locator('[data-tab=more]').click();const dlPromise=page.waitForEvent('download');await click('backup');const dl=await dlPromise;const f=await dl.path();const backup=JSON.parse(fs.readFileSync(f));assert.equal(backup.schema,14);assert.equal(backup.data.vehicles[0].history.length,1);
