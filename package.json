@@ -1,10 +1,19 @@
 {
   "name": "moto-care-pro",
-  "version": "1.0.0",
+  "version": "14.0.0",
   "private": true,
+  "scripts": {
+    "test": "node --check www/data.js && node --check www/core.js && node --check www/app.js && node --test tests/core.test.cjs",
+    "test:browser": "node tests/browser-smoke.cjs"
+  },
   "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/cli": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
-  }
+    "@capacitor/android": "6.2.1",
+    "@capacitor/cli": "6.2.1",
+    "@capacitor/core": "6.2.1",
+    "@capacitor/geolocation": "6.0.0",
+    "@capacitor/local-notifications": "6.0.0",
+    "@capacitor/filesystem": "6.0.0",
+    "@capacitor/share": "6.0.0"
+  },
+  "devDependencies": {"playwright": "1.51.1"}
 }

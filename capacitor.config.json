@@ -1,6 +1,5 @@
 {
-  "appId": "com.dminhviem.motocare",
-  "appName": "MotoCare Pro",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "appId": "com.dminhviem.motocare.v14test",
+  "appName": "MotoCare Pro V14 Test",
+  "webDir": "www"
 }
