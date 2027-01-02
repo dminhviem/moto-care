@@ -343,6 +343,7 @@
       { id: 'sonic150', code: 'SN', name: 'Honda Sonic 150R', sub: 'Côn tay', type: 'geared', cooling: 'liquid', specs: [['Loại xe','Xe côn tay'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','1.1 L'],['Truyền động','Nhông sên dĩa (NSD)']] },
       { id: 'axelo', code: 'AX', name: 'Suzuki Axelo 125', sub: 'Xe số / Côn tay', type: 'geared', cooling: 'air', specs: [['Loại xe','Xe số / Côn tay'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.95 L'],['Truyền động','Nhông sên dĩa (NSD)']] },
       { id: 'burgman', code: 'BG', name: 'Suzuki Burgman Street 125', sub: 'Tay ga', type: 'scooter', cooling: 'air', specs: [['Loại xe','Xe tay ga'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.8 L'],['Nhớt láp','100 ml']] },
+      { id: 'attila', code: 'AT', name: 'SYM Attila / Passing 125', sub: 'Tay ga', type: 'scooter', cooling: 'air', specs: [['Loại xe','Xe tay ga'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.8 L'],['Nhớt láp','110 – 120 ml']] },
       { id: 'elegant', code: 'EL', name: 'SYM Elegant 50 / 110', sub: 'Xe số', type: 'geared', cooling: 'air', specs: [['Loại xe','Xe số'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.8 L'],['Truyền động','Nhông sên dĩa (NSD)']] },
       { id: 'medley', code: 'MD', name: 'Piaggio Medley 125 / 150', sub: 'Tay ga', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','1.2 L (kèm lọc nhớt)'],['Nhớt láp','150 ml']] },
       { id: 'gsx150', code: 'GX', name: 'Suzuki GSX-R150 / Raider / Satria', sub: 'Côn tay', type: 'geared', cooling: 'liquid', specs: [['Loại xe','Xe côn tay'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','1.3 L (1.4 L thay lọc)'],['Truyền động','Nhông sên dĩa (NSD)']] }
@@ -408,7 +409,7 @@
               activeId: oldData.activeId || oldData.vehicles[0].id || 'veh_migrated',
               mode: oldData.mode || 'standard',
               vehicles: oldData.vehicles.map(v => {
-                const keyMap = { supercub: 'supercub', cub: 'supercub', sonic: 'sonic150', axelo: 'axelo', burgman: 'burgman', elegant: 'elegant', medley: 'medley', vario: 'vario125', exciter150: 'ex150', exciter135: 'ex135', nvx125: 'nvx125', nvx155: 'nvx155' };
+                const keyMap = { honda_ab_150: 'ab160', yamaha_exciter: 'ex150', yamaha_nvx: 'nvx155', sym_attila: 'attila',  supercub: 'supercub', cub: 'supercub', sonic: 'sonic150', axelo: 'axelo', burgman: 'burgman', elegant: 'elegant', medley: 'medley', vario: 'vario125', exciter150: 'ex150', exciter135: 'ex135', nvx125: 'nvx125', nvx155: 'nvx155' };
                 const tk = (v.templateKey || '').toLowerCase();
                 const cat = BIKE_CATALOG.find(c => c.id === (keyMap[tk] || tk))
                   || BIKE_CATALOG.find(c => v.name && c.name.toLowerCase().includes(v.name.toLowerCase().split(' ')[1] || ''))
