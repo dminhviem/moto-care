@@ -6,8 +6,8 @@
   <title>MotoCare Pro</title>
   <style>
     :root {
-      --bg: #09090b; --card: #121215; --card2: #18181b; --border: #27272a;
-      --text: #f4f4f5; --muted: #a1a1aa; --dim: #71717a;
+      --bg: #f4f4f5; --card: #ffffff; --card2: #f4f4f5; --border: #e4e4e7;
+      --text: #18181b; --muted: #52525b; --dim: #71717a;
       --red: #ef4444; --red-dark: #b91c1c;
       --amber: #f59e0b; --green: #10b981; --sky: #0ea5e9;
     }
@@ -22,7 +22,7 @@
     .hidden { display: none !important; }
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(9, 9, 11, 0.94); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
@@ -49,7 +49,7 @@
     }
     .container { padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
-    .card-hero { background: linear-gradient(145deg, #1b1214, var(--card)); border-color: rgba(239, 68, 68, 0.3); }
+    .card-hero { background: linear-gradient(145deg, #fef2f2, #ffffff); border-color: rgba(239, 68, 68, 0.3); }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .label-xs { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
     .odo-num { font-size: 32px; font-weight: 900; letter-spacing: -0.5px; }
@@ -82,7 +82,7 @@
     .mode-btn.active { background: var(--green); color: #09090b; }
     .filter-row { display: flex; gap: 6px; margin-bottom: 10px; }
     .chip { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
-    .chip.active { background: var(--text); color: #09090b; border-color: var(--text); }
+    .chip.active { background: var(--text); color: #ffffff; border-color: var(--text); }
     .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
     .item-card.urgent { border-color: rgba(239, 68, 68, 0.5); }
     .item-card.soon { border-color: rgba(245, 158, 11, 0.5); }
@@ -97,16 +97,16 @@
     .diag-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
     .diag-box.shop { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3); }
     .badge { padding: 3px 8px; border-radius: 7px; font-size: 10px; font-weight: 800; flex-shrink: 0; border: 1px solid transparent; }
-    .b-red { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
-    .b-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
-    .b-sky { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border-color: rgba(14, 165, 233, 0.4); }
-    .modal-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
+    .b-red { background: rgba(239, 68, 68, 0.16); color: #dc2626; border-color: rgba(239, 68, 68, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.16); color: #d97706; border-color: rgba(245, 158, 11, 0.4); }
+    .b-sky { background: rgba(14, 165, 233, 0.16); color: #0284c7; border-color: rgba(14, 165, 233, 0.4); }
+    .modal-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
     .modal-box { background: var(--card2); border-top: 1px solid var(--border); border-radius: 20px 20px 0 0; width: 100%; max-width: 480px; padding: 16px; max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .modal-hdr { display: flex; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .note-box { background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.35); border-radius: 10px; padding: 9px 11px; font-size: 11px; color: #7dd3fc; }
+    .note-box { background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.35); border-radius: 10px; padding: 9px 11px; font-size: 11px; color: #0369a1; }
     .spec-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
     .spec-row:last-child { border-bottom: none; }
-    .spec-val { font-weight: 700; color: #fff; text-align: right; max-width: 58%; }
+    .spec-val { font-weight: 700; color: #18181b; text-align: right; max-width: 58%; }
   </style>
 </head>
 <body>
@@ -248,7 +248,7 @@
         <button class="icon-btn" onclick="closeModal('infoModal')">✕</button>
       </div>
       <div class="diag-box"><b>🔍 Vì sao cần làm?</b><br/><span id="infoReason" style="color:var(--muted)"></span></div>
-      <div class="diag-box shop"><b>💰 Giá tham khảo (VNĐ):</b><br/><span id="infoPrice" style="color:#6ee7b7;font-weight:700"></span></div>
+      <div class="diag-box shop"><b>💰 Giá tham khảo (VNĐ):</b><br/><span id="infoPrice" style="color:#059669;font-weight:700"></span></div>
       <button class="btn btn-sky" onclick="searchLivePrice()">🔍 Tra giá mới nhất trên Google</button>
       <button class="btn btn-dark" onclick="closeModal('infoModal')">Đóng</button>
     </div>
@@ -515,7 +515,7 @@
       const b = getBike(), qNorm = normVN(rawQ);
       const valid = DIAG_DB.filter(d => !(d.scope === 'scooter' && b.type !== 'scooter') && !(d.scope === 'geared' && b.type !== 'geared') && !(d.scope === 'liquid' && b.cooling !== 'liquid'));
       const scored = valid.map(d => ({ d, score: d.keys.reduce((s, k) => { const kn = normVN(k); return s + (kn && (` ${qNorm} `).includes(` ${kn} `) ? kn.length + 1 : 0); }, 0) })).filter(x => x.score > 0).sort((x, y) => y.score - x.score).map(x => x.d);
-      const hdr = `<div class="note-box">🏍️ Đang chẩn đoán cho: <b style="color:#fff">${esc(b.name)}</b> (${b.type === 'scooter' ? 'Xe tay ga' : 'Xe số / Côn tay'} • ${b.cooling === 'liquid' ? 'Làm mát dung dịch' : 'Làm mát gió'})</div>`;
+      const hdr = `<div class="note-box">🏍️ Đang chẩn đoán cho: <b style="color:#0c4a6e">${esc(b.name)}</b> (${b.type === 'scooter' ? 'Xe tay ga' : 'Xe số / Côn tay'} • ${b.cooling === 'liquid' ? 'Làm mát dung dịch' : 'Làm mát gió'})</div>`;
       if (!scored.length) { box.innerHTML = hdr + `<div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:12px"><div style="font-weight:800;color:var(--amber)">Chưa khớp bệnh phổ biến</div><button class="btn btn-sky" onclick="searchDiagGoogle()">🔍 Tìm đúng bệnh xe này trên Google</button></div>`; return; }
       box.innerHTML = hdr + scored.map(m => `<div class="diag-card"><div class="row-between" style="align-items:flex-start"><div style="font-size:13px;font-weight:800">${esc(m.title)}</div><span class="badge ${m.levelColor === 'red' ? 'b-red' : (m.levelColor === 'amber' ? 'b-amber' : 'b-sky')}">${esc(m.level)}</span></div><div class="diag-box"><b class="c-red">🔍 Nguyên nhân:</b> <span style="color:var(--muted)">${esc(m.cause)}</span></div><div class="diag-box"><b class="c-green">🛠 Tự kiểm tra / xử lý:</b> <span style="color:var(--muted)">${esc(m.diy)}</span></div><div class="diag-box shop"><b class="c-amber">💬 Nói với thợ & Giá chuẩn:</b> <span style="color:var(--text)">${esc(m.shop)}</span></div></div>`).join('');
     }
