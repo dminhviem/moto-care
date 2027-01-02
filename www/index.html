@@ -712,6 +712,91 @@
       }
     }
 
+    
+    // ======== 13. GPS CHẠY NỀN (FOREGROUND SERVICE) ========
+    let bgWatcherId = null;
+    function getBgGeo() {
+      return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BackgroundGeolocation
+        ? window.Capacitor.Plugins.BackgroundGeolocation
+        : null;
+    }
+
+    function handleGpsPoint(lat, lon, accuracy, speed, st) {
+      if (accuracy && accuracy > 65) return;
+      st.textContent = 'Đang đo nền (±' + Math.round(accuracy || 0) + 'm)';
+      document.getElementById('gpsSpeed').textContent = Math.max(0, Math.round((speed || 0) * 3.6)) + ' km/h';
+      if (lastPos) {
+        const d = haversine(lastPos.lat, lastPos.lon, lat, lon);
+        if (d >= 5 && d <= 300) {
+          tripKm += d / 1000;
+          document.getElementById('gpsTrip').textContent = tripKm.toFixed(2) + ' km';
+          lastPos = { lat, lon };
+        } else if (d > 300) {
+          lastPos = { lat, lon };
+        }
+      } else {
+        lastPos = { lat, lon };
+      }
+    }
+
+    const _webToggleGps = toggleGps;
+    toggleGps = async function() {
+      const BG = getBgGeo();
+      if (!BG) return _webToggleGps();
+
+      const btn = document.getElementById('gpsToggleBtn');
+      const st = document.getElementById('gpsStatus');
+
+      // Nếu đang đo -> Dừng & Cộng vào ODO
+      if (bgWatcherId !== null) {
+        try { await BG.removeWatcher({ id: bgWatcherId }); } catch (e) {}
+        bgWatcherId = null; lastPos = null;
+        if (tripKm >= 0.05) {
+          getBike().odo = Math.round((Number(getBike().odo) + tripKm) * 10) / 10;
+          saveState(); renderAll();
+          showGpsMsg('Đã cộng +' + tripKm.toFixed(2) + ' km vào ODO.');
+        } else { showGpsMsg(''); }
+        tripKm = 0;
+        document.getElementById('gpsTrip').textContent = '0.00 km';
+        document.getElementById('gpsSpeed').textContent = '0 km/h';
+        btn.textContent = '▶ Bắt đầu chạy xe (Đo GPS)';
+        btn.className = 'btn btn-red';
+        st.textContent = 'Sẵn sàng';
+        return;
+      }
+
+      // Bắt đầu đo nền
+      showGpsMsg('');
+      st.textContent = 'Đang bật GPS nền...';
+      btn.textContent = '■ Dừng & Cộng vào ODO';
+      btn.className = 'btn btn-amber';
+
+      try {
+        bgWatcherId = await BG.addWatcher(
+          {
+            backgroundMessage: 'Đang đo quãng đường GPS cho ' + getBike().name,
+            backgroundTitle: 'MotoCare Pro — Đang đo km',
+            requestPermissions: true,
+            stale: false,
+            distanceFilter: 5
+          },
+          function callback(loc, err) {
+            if (err) {
+              if (err.code === 'NOT_AUTHORIZED') {
+                showGpsMsg('Vui lòng cấp quyền Vị trí "Cho phép mọi lúc" trong Cài đặt.');
+              }
+              return;
+            }
+            if (loc) handleGpsPoint(loc.latitude, loc.longitude, loc.accuracy, loc.speed, st);
+          }
+        );
+      } catch (e) {
+        showGpsMsg('Không bật được GPS nền, chuyển sang đo thường.');
+        bgWatcherId = null;
+        return _webToggleGps();
+      }
+    };
+
     renderAll();
   </script>
 </body>
