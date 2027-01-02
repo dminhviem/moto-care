@@ -309,11 +309,11 @@
 
     const BIKE_CATALOG = [
       { id: 'ab125_2018', code: 'AB', name: 'Honda Air Blade 125 (2018)', sub: 'Đen Đỏ', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','0.8 L (10W-30 / 10W-40)'],['Nhớt láp (hộp số)','120 ml'],['Lốp trước / sau','80/90-14 / 90/90-14'],['Áp suất lốp','Trước 2.0 / Sau 2.25 kg/cm²']] },
-      { id: 'vision', code: 'VS', name: 'Honda Vision 110', sub: 'Tay ga', type: 'scooter', cooling: 'air', specs: [['Loại xe','Xe tay ga'],['Làm mát','Gió cưỡng bức (KHÔNG két nước)'],['Nhớt máy','0.65 L – 0.7 L'],['Nhớt láp (hộp số)','100 ml'],['Áp suất lốp','Trước 2.0 / Sau 2.25 kg/cm²']] },
+      { id: 'vision', code: 'VS', name: 'Honda Vision 110', sub: 'Tay ga', type: 'scooter', cooling: 'air', specs: [['Loại xe','Xe tay ga'],['Làm mát','Gió cưỡng bức (KHÔNG két nước)'],['Nhớt máy','0.65 L – 0.7 L'],['Nhớt láp (hộp số)','120 ml'],['Áp suất lốp','Trước 2.0 / Sau 2.25 kg/cm²']] },
       { id: 'sh125', code: 'SH', name: 'Honda SH 125i / 150i / 160i', sub: 'Tay ga', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','0.8 L'],['Nhớt láp','120 ml'],['Áp suất lốp','Trước 2.0 / Sau 2.25 kg/cm²']] },
       { id: 'vario', code: 'VR', name: 'Honda Vario 125 / 150', sub: 'Tay ga', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','0.8 L'],['Nhớt láp','120 ml']] },
       { id: 'lead125', code: 'LD', name: 'Honda Lead 125', sub: 'Tay ga', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','0.8 L'],['Nhớt láp','120 ml']] },
-      { id: 'nvx155', code: 'NV', name: 'Yamaha NVX 155', sub: 'Tay ga', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','0.9 L'],['Nhớt láp','100 ml']] },
+      { id: 'nvx155', code: 'NV', name: 'Yamaha NVX 155', sub: 'Tay ga', type: 'scooter', cooling: 'liquid', specs: [['Loại xe','Xe tay ga'],['Làm mát','Dung dịch (két nước)'],['Nhớt máy','0.9 L'],['Nhớt láp','150 ml']] },
       { id: 'janus', code: 'JN', name: 'Yamaha Janus / Grande', sub: 'Tay ga', type: 'scooter', cooling: 'air', specs: [['Loại xe','Xe tay ga'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.8 L'],['Nhớt láp','100 ml']] },
       { id: 'wave', code: 'WV', name: 'Honda Wave Alpha / Future 125', sub: 'Xe số', type: 'geared', cooling: 'air', specs: [['Loại xe','Xe số'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.8 L'],['Truyền động','Nhông sên dĩa (NSD)']] },
       { id: 'sirius', code: 'SR', name: 'Yamaha Sirius / Jupiter', sub: 'Xe số', type: 'geared', cooling: 'air', specs: [['Loại xe','Xe số'],['Làm mát','Gió (KHÔNG két nước)'],['Nhớt máy','0.8 L'],['Truyền động','Nhông sên dĩa (NSD)']] },
@@ -336,6 +336,8 @@
       brake_pads: { name: 'Kiểm tra / Thay bố thắng', std: 12000, heavy: 8000, reason: 'Mòn sát đế sắt sẽ làm xước hỏng đĩa thắng và giảm lực phanh.', price: '120.000đ – 220.000đ (Trước) • 110k–160k (Sau)' },
       coolant:    { name: 'Kiểm tra / Thay nước làm mát', std: 16000, heavy: 12000, onlyLiquid: true, reason: 'Tránh sôi két nước, quá nhiệt gây bó máy.', price: '50.000đ – 90.000đ (Châm) • 130k–180k (Thay mới)' },
       injector:   { name: 'Súc kim phun & Họng ga', std: 12000, heavy: 8000, reason: 'Giữ tia phun tơi, hết hụt ga đầu và tiết kiệm xăng.', price: '120.000đ – 200.000đ' },
+      brake_fluid:{ name: 'Thay dầu phanh (đĩa)', std: 20000, heavy: 16000, reason: 'Dầu phanh hút ẩm theo thời gian làm sôi dầu, mất phanh khi đổ đèo.', price: '70.000đ – 120.000đ' },
+      valve:      { name: 'Kiểm tra khe hở xupap', std: 16000, heavy: 12000, reason: 'Tránh hở xupap gây kêu cò, khó đề hoặc tụt hơi.', price: '120.000đ – 220.000đ' },
       battery:    { name: 'Kiểm tra bình ắc-quy', std: 20000, heavy: 16000, reason: 'Phòng tránh hết bình đột ngột không đề được xe.', price: '280.000đ – 420.000đ' }
     };
 
@@ -355,22 +357,39 @@
       { keys: ['hut ga', 'khung', 'hao xang', 'ton xang', 'khoi den', 'yeu may'], scope: 'all', title: 'Hụt ga đầu / Hao xăng bất thường', level: 'Nên đi kiểm tra', levelColor: 'amber', cause: 'Lọc gió nghẹt bụi, bugi yếu/mòn cực hoặc kim phun xăng Fi đóng cặn.', diy: 'Kiểm tra áp suất lốp (lốp mềm rất hao xăng). Nhìn lọc gió nếu đen kịt là thay mới (không xịt hơi vào lọc giấy).', shop: 'Thay lọc gió (90k–150k) và kiểm tra bugi (70k–110k) trước. Chỉ súc kim phun (120k–200k) nếu vẫn còn hụt.' },
       { keys: ['kho de', 'khong de', 'khong no', 'de yeu', 'het binh', 'ac quy', 'im re'], scope: 'all', title: 'Khó đề / Bấm đề không nổ máy', level: 'Khẩn cấp vừa', levelColor: 'red', cause: 'Yếu/chết bình ắc-quy, bugi ướt/hỏng, hết xăng hoặc quên gạt chân chống nghiêng (xe tay ga).', diy: '1) Gạt chân chống nghiêng lên & bóp chặt phanh khi đề. 2) Kiểm tra đèn/còi xem có yếu không (nếu yếu là hết bình).', shop: 'Đo bình dưới 11.8V thì thay bình mới (GS/Globe/Yuasa): 280.000đ – 420.000đ.' },
       { keys: ['hu lap', 'hu', 'lap', 'o o', 'banh sau'], scope: 'scooter', title: 'Tiếng hú "o o" phát ra từ bánh sau', level: 'Nên đi kiểm tra sớm', levelColor: 'amber', cause: 'Hết nhớt láp (hộp số), nhớt láp vô nước hoặc mòn bạc đạn/bánh răng láp.', diy: 'Dựng chống đứng, quay thử bánh sau xem có nặng/sượng hay kêu lạo xạo không.', shop: 'Thay 1 tuýp nhớt láp mới (40k–75k) trước. Nếu vẫn hú mới kiểm tra bạc đạn láp trước khi thay cả bộ.' },
-      { keys: ['thang keu', 'phanh keu', 'rit', 'bo banh', 'mon bo', 'thang khong an'], scope: 'all', title: 'Thắng kêu rít / Ăn kém / Bó bánh', level: 'Cần xử lý sớm', levelColor: 'red', cause: 'Bố thắng mòn gần tới đế sắt hoặc cát bụi kẹt trong má phanh đĩa.', diy: 'Xịt nước rửa sạch heo dầu và đĩa phanh sau khi đi mưa/đường cát. Soi khe má phanh xem còn dày không.', shop: 'Thay bố thắng trước (120k–220k) / sau (110k–160k). Không cố chạy kẻo xước đĩa thắng.' },
-      { keys: ['nuoc lam mat', 'ket nuoc', 'den nhiet', 'qua nhiet', 'nong may den nhiet', 'soi nuoc'], scope: 'liquid', title: 'Xe quá nóng / Sáng đèn báo nhiệt (Két nước)', level: 'Dừng xe ngay!', levelColor: 'red', cause: 'Cạn nước làm mát, két nước bám bùn đất hoặc kẹt quạt/van hằng nhiệt.', diy: 'Dừng xe tắt máy cho nguội hẳn (KHÔNG mở nắp két nước chính khi nóng). Soi mực nước bình phụ.', shop: 'Châm thêm nước làm mát chuyên dụng (50k–90k) hoặc thay mới (130k–180k). Không châm nước lã.' },
+      { keys: ['thang keu', 'phanh keu', 'rit', 'bo banh', 'mon bo', 'thang khong an', 'phanh khong an'], scope: 'all', title: 'Thắng kêu rít / Ăn kém / Bó bánh', level: 'Cần xử lý sớm', levelColor: 'red', cause: 'Bố thắng mòn gần tới đế sắt hoặc cát bụi kẹt trong má phanh đĩa.', diy: 'Xịt nước rửa sạch heo dầu và đĩa phanh sau khi đi mưa/đường cát. Soi khe má phanh xem còn dày không.', shop: 'Thay bố thắng trước (120k–220k) / sau (110k–160k). Không cố chạy kẻo xước đĩa thắng.' },
+      { keys: ['nuoc lam mat', 'ket nuoc', 'den nhiet', 'qua nhiet', 'nong may den nhiet', 'may nong', 'nong may', 'soi nuoc'], scope: 'liquid', title: 'Xe quá nóng / Sáng đèn báo nhiệt (Két nước)', level: 'Dừng xe ngay!', levelColor: 'red', cause: 'Cạn nước làm mát, két nước bám bùn đất hoặc kẹt quạt/van hằng nhiệt.', diy: 'Dừng xe tắt máy cho nguội hẳn (KHÔNG mở nắp két nước chính khi nóng). Soi mực nước bình phụ.', shop: 'Châm thêm nước làm mát chuyên dụng (50k–90k) hoặc thay mới (130k–180k). Không châm nước lã.' },
       { keys: ['den vang', 'den fi', 'chop den', 'ma loi', 'mil', 'cam bien', 'ckp', 'tps'], scope: 'all', title: 'Đèn vàng FI sáng hoặc chớp mã lỗi', level: 'Cần máy đọc lỗi', levelColor: 'red', cause: 'Lỗi cảm biến (CKP, TPS, nhiệt độ, oxy), lỏng giắc điện hoặc kim phun bẩn.', diy: 'Đếm số nhịp chớp đèn FI (dài = 10, ngắn = 1). Kiểm tra bình ắc-quy có yếu không.', shop: 'Đưa vào tiệm có máy đọc lỗi (MotScan/SmartTool) để đọc đúng mã trước khi thay phụ tùng.' },
       { keys: ['chen co', 'co lai', 'nang lai', 'cup', 'sup o ga', 'lac tay lai'], scope: 'all', title: 'Tay lái sượng / Kêu "cụp cụp" khi qua ổ gà', level: 'Nên đi kiểm tra', levelColor: 'amber', cause: 'Lỏng hoặc mòn/rỗ bi chén cổ (bát phốt), hoặc lốp trước non hơi.', diy: 'Bơm lốp trước đúng áp suất (~2.0 kg/cm²). Dựng chống đứng, xoay tay lái xem có khựng ở giữa không.', shop: 'Nếu lỏng: xiết lại chén cổ (30k–60k). Nếu rỗ bi: thay bộ chén cổ mới (220k–380k).' },
       { keys: ['phuoc', 'giam xoc', 'xi dau', 'xi nhot phuoc', 'cung soc'], scope: 'all', title: 'Phuộc nhún xì nhớt / Xóc cứng', level: 'Nên đi kiểm tra', levelColor: 'amber', cause: 'Rách phốt nhớt phuộc trước do cát bám ti phuộc, hoặc phuộc sau yếu.', diy: 'Soi ti phuộc xem có vệt nhớt ướt dính bụi không. Lau sạch ti phuộc sau khi đi mưa.', shop: 'Phục hồi phuộc / thay phốt + châm nhớt phuộc (180k–300k).' },
       { keys: ['xi hoi', 'lop mem', 'can dinh', 'dao banh'], scope: 'all', title: 'Lốp nhanh mềm / Xe đi bị đảo bánh', level: 'Tự kiểm tra được', levelColor: 'sky', cause: 'Cán đinh nhỏ, xì chân van cao su hoặc mép vành oxy hóa.', diy: 'Bôi nước xà phòng lên mặt lốp và chân van xem có sủi bọt không.', shop: 'Vá nấm/lụi 25k–50k. Xì chân van chỉ cần thay van cao su (20k–30k).' },
       { keys: ['sen keu', 'xich', 'nhong', 'dia', 'chung sen'], scope: 'geared', title: 'Sên kêu xào xạc / Lách cách (Xe số & Côn tay)', level: 'Tự xử lý tại nhà', levelColor: 'sky', cause: 'Sên khô dầu, bám cát bụi hoặc chùng quá mức.', diy: 'Rửa sạch sên và xịt dưỡng sên chuyên dụng. Nếu độ chùng > 3cm thì tăng sên.', shop: 'Tăng sên tại tiệm 10k–20k. Nếu răng nhọn hoắt thì thay cả bộ NSD (320k–550k).' },
       { keys: ['smartkey', 'remote', 'fob', 'pin remote', 'khong nhan chia'], scope: 'all', title: 'Smartkey không nhận chìa / Nút đề chập chờn', level: 'Tự kiểm tra được', levelColor: 'sky', cause: 'Yếu pin remote CR2032, nhiễu sóng gần trạm phát hoặc oxy hóa công tắc phanh/đề.', diy: '1) Kiểm tra đèn trên remote (thay pin CR2032 khoảng 15k–25k). 2) Nếu nhiễu sóng, dắt xe ra xa 10–15m.', shop: 'Thay công tắc phanh/đề bị bẩn chỉ 50k–100k.' },
-      { keys: ['may xao', 'tieng go', 'keu co', 'den', 'cach cach'], scope: 'all', title: 'Động cơ kêu "cạch cạch" / Máy xào bất thường', level: 'Dừng kiểm tra nhớt ngay!', levelColor: 'red', cause: 'Cạn nhớt máy, chùng sên cam (tăng cam yếu), hở xupap (cò) hoặc mòn dên.', diy: 'Tắt máy chờ 5 phút, dựng chống đứng rồi rút que thăm nhớt xem còn đúng vạch không.', shop: 'Đủ nhớt mà vẫn kêu: yêu cầu kiểm tra tăng cam (150k–250k) & chỉnh cò trước.' }
+      { keys: ['may xao', 'tieng go', 'keu co', 'keu den', 'bo den', 'cach cach'], scope: 'all', title: 'Động cơ kêu "cạch cạch" / Máy xào bất thường', level: 'Dừng kiểm tra nhớt ngay!', levelColor: 'red', cause: 'Cạn nhớt máy, chùng sên cam (tăng cam yếu), hở xupap (cò) hoặc mòn dên.', diy: 'Tắt máy chờ 5 phút, dựng chống đứng rồi rút que thăm nhớt xem còn đúng vạch không.', shop: 'Đủ nhớt mà vẫn kêu: yêu cầu kiểm tra tăng cam (150k–250k) & chỉnh cò trước.' }
     ];
 
     const STORE_KEY = 'motocare_v14_state';
     const GARAGE_KEY = 'motocare_fav_garages';
 
     function loadState() {
-      try { const raw = localStorage.getItem(STORE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      try {
+        const v14 = localStorage.getItem(STORE_KEY);
+        if (v14) return JSON.parse(v14);
+        const v5 = localStorage.getItem('motocare_garage_v5');
+        if (v5) {
+          const oldData = JSON.parse(v5);
+          if (oldData && Array.isArray(oldData.vehicles) && oldData.vehicles.length) {
+            return {
+              activeId: oldData.activeId || oldData.vehicles[0].id || 'veh_migrated',
+              mode: oldData.mode || 'standard',
+              vehicles: oldData.vehicles.map(v => {
+                const cat = BIKE_CATALOG.find(c => v.name && c.name.toLowerCase().includes(v.name.toLowerCase().split(' ')[1] || '')) || BIKE_CATALOG[0];
+                return Object.assign({}, v, { type: v.type || cat.type, cooling: v.cooling || cat.cooling, catalogId: v.catalogId || cat.id, items: Array.isArray(v.items) ? v.items : buildItemsForBike(cat, v.odo || 0, true), history: Array.isArray(v.history) ? v.history : [] });
+              })
+            };
+          }
+        }
+      } catch (e) {}
       const def = BIKE_CATALOG[0];
       return { activeId: 'veh_default', mode: 'standard', vehicles: [{ id: 'veh_default', catalogId: def.id, name: def.name, code: def.code, sub: def.sub, type: def.type, cooling: def.cooling, odo: 32500, items: buildItemsForBike(def, 32500, false), history: [] }] };
     }
@@ -438,7 +457,7 @@
       if (!rawQ) { box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:12px">Bạn hãy gõ triệu chứng hoặc bấm chọn nhanh!</div>'; return; }
       const b = getBike(), qNorm = normVN(rawQ);
       const valid = DIAG_DB.filter(d => !(d.scope === 'scooter' && b.type !== 'scooter') && !(d.scope === 'geared' && b.type !== 'geared') && !(d.scope === 'liquid' && b.cooling !== 'liquid'));
-      const scored = valid.map(d => ({ d, score: d.keys.reduce((s, k) => { const kn = normVN(k); return s + (kn && qNorm.includes(kn) ? kn.length + 1 : 0); }, 0) })).filter(x => x.score > 0).sort((x, y) => y.score - x.score).map(x => x.d);
+      const scored = valid.map(d => ({ d, score: d.keys.reduce((s, k) => { const kn = normVN(k); return s + (kn && (` ${qNorm} `).includes(` ${kn} `) ? kn.length + 1 : 0); }, 0) })).filter(x => x.score > 0).sort((x, y) => y.score - x.score).map(x => x.d);
       const hdr = `<div class="note-box">🏍️ Đang chẩn đoán cho: <b style="color:#fff">${esc(b.name)}</b> (${b.type === 'scooter' ? 'Xe tay ga' : 'Xe số / Côn tay'} • ${b.cooling === 'liquid' ? 'Làm mát dung dịch' : 'Làm mát gió'})</div>`;
       if (!scored.length) { box.innerHTML = hdr + `<div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:12px"><div style="font-weight:800;color:var(--amber)">Chưa khớp bệnh phổ biến</div><button class="btn btn-sky" onclick="searchDiagGoogle()">🔍 Tìm đúng bệnh xe này trên Google</button></div>`; return; }
       box.innerHTML = hdr + scored.map(m => `<div class="diag-card"><div class="row-between" style="align-items:flex-start"><div style="font-size:13px;font-weight:800">${esc(m.title)}</div><span class="badge ${m.levelColor === 'red' ? 'b-red' : (m.levelColor === 'amber' ? 'b-amber' : 'b-sky')}">${esc(m.level)}</span></div><div class="diag-box"><b class="c-red">🔍 Nguyên nhân:</b> <span style="color:var(--muted)">${esc(m.cause)}</span></div><div class="diag-box"><b class="c-green">🛠 Tự kiểm tra / xử lý:</b> <span style="color:var(--muted)">${esc(m.diy)}</span></div><div class="diag-box shop"><b class="c-amber">💬 Nói với thợ & Giá chuẩn:</b> <span style="color:var(--text)">${esc(m.shop)}</span></div></div>`).join('');
@@ -468,9 +487,16 @@
     }
 
     function openVehicleModal() {
-      document.getElementById('vehicleList').innerHTML = state.vehicles.map(v => `<button class="btn ${v.id === state.activeId ? 'btn-red' : 'btn-dark'}" style="text-align:left;display:flex;justify-content:space-between;align-items:center" onclick="selectVehicle('${esc(v.id)}')"><span>${esc(v.name)}</span><span style="font-size:11px;opacity:0.85">${Number(v.odo).toLocaleString('vi-VN')} km</span></button>`).join('');
+      document.getElementById('vehicleList').innerHTML = state.vehicles.map(v => `<div style="display:flex;gap:6px"><button class="btn ${v.id === state.activeId ? 'btn-red' : 'btn-dark'}" style="flex:1;text-align:left;display:flex;justify-content:space-between;align-items:center" onclick="selectVehicle('${esc(v.id)}')"><span>${esc(v.name)}</span><span style="font-size:11px;opacity:0.85">${Number(v.odo).toLocaleString('vi-VN')} km</span></button><button class="icon-btn" style="width:40px;height:auto;color:var(--red)" onclick="deleteVehicle('${esc(v.id)}')" title="Xóa xe">🗑</button></div>`).join('');
       document.getElementById('addPreset').innerHTML = BIKE_CATALOG.map(c => `<option value="${c.id}">${esc(c.name)} (${c.type === 'scooter' ? 'Tay ga' : 'Số/Côn'} • ${c.cooling === 'liquid' ? 'Nước' : 'Gió'})</option>`).join('');
       openModal('vehicleModal');
+    }
+    function deleteVehicle(id) {
+      if (state.vehicles.length <= 1) return alert('Phải giữ lại ít nhất 1 xe trong garage!');
+      if (!confirm('Xóa xe này khỏi garage?')) return;
+      state.vehicles = state.vehicles.filter(v => v.id !== id);
+      if (state.activeId === id) state.activeId = state.vehicles[0].id;
+      saveState(); openVehicleModal(); renderAll();
     }
     function selectVehicle(id) { state.activeId = id; saveState(); closeModal('vehicleModal'); renderAll(); }
     function addVehicle() {
@@ -512,7 +538,7 @@
       if (watchId !== null) {
         navigator.geolocation.clearWatch(watchId); watchId = null; lastPos = null;
         if (wakeLock) { try { await wakeLock.release(); } catch(e){} wakeLock = null; }
-        if (tripKm >= 0.05) { getBike().odo = Math.round(getBike().odo + tripKm); saveState(); renderAll(); showGpsMsg('Đã cộng +' + tripKm.toFixed(2) + ' km vào ODO.'); } else { showGpsMsg(''); }
+        if (tripKm >= 0.05) { getBike().odo = Math.round((Number(getBike().odo) + tripKm) * 10) / 10; saveState(); renderAll(); showGpsMsg('Đã cộng +' + tripKm.toFixed(2) + ' km vào ODO.'); } else { showGpsMsg(''); }
         tripKm = 0; document.getElementById('gpsTrip').textContent = '0.00 km'; document.getElementById('gpsSpeed').textContent = '0 km/h';
         btn.textContent = '▶ Bắt đầu chạy xe (Đo GPS)'; btn.className = 'btn btn-red'; st.textContent = 'Sẵn sàng'; return;
       }
